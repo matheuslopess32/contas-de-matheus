@@ -2,139 +2,626 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" id="metaThemeColor" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Controle pessoal de renda, contas e parcelas com múltiplos perfis.">
 <title>Planejamento Financeiro</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <style>
-:root{--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--green:#059669;--red:#dc2626;--dark:#0f172a;--amber:#b45309}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.wrap{max-width:980px;margin:auto;padding:16px}.hidden{display:none!important}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px #00000008}
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
-.login-card{width:min(100%,430px);padding:26px}.center{text-align:center}
-h1,h2,h3,p{margin-top:0}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}
-input,select{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:13px;font-size:16px;background:#fff;color:#0f172a;outline:none}
-input:focus,select:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb18}
-button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:15px;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}.btn-blue{background:var(--blue);color:#fff}.btn-outline{background:#fff;border:1px solid #bfdbfe;color:#1d4ed8}
-.btn-green{background:var(--green);color:#fff}.btn-red{background:#fff;color:var(--red)}.btn-soft{background:#f1f5f9;color:#334155}
-.full{width:100%}.gap8{display:grid;gap:8px}.gap12{display:grid;gap:12px}
-.header{background:var(--dark);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.header .muted{color:#cbd5e1}.right{text-align:right}.status{display:inline-block;background:#ffffff16;padding:6px 9px;border-radius:999px;font-size:12px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.kpi{min-height:100px}.kpi b{font-size:20px;display:block;margin-top:6px}
-.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1}.mb{margin-bottom:14px}.mt{margin-top:12px}
-.account{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.account.editable{cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}.account.editable:hover{transform:translateY(-1px);border-color:#bfdbfe;box-shadow:0 6px 18px #0f172a0d}.account.editable:focus-visible{outline:3px solid #2563eb28;border-color:#2563eb}
-.income-card{cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}.income-card:hover{transform:translateY(-1px);border-color:#bfdbfe;box-shadow:0 6px 18px #0f172a0d}.income-card:focus-visible{outline:3px solid #2563eb28;border-color:#2563eb}.income-value{font-size:24px;font-weight:900;margin-top:5px;color:#059669}.income-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.income-edit-hint{white-space:nowrap}
-.account-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px;font-size:14px}.label{font-size:11px;color:var(--muted)}
-.progress{height:7px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:13px}.progress>div{height:100%;background:#10b981}
-.pay{width:100%;margin-top:12px;border:1px solid #a7f3d0;background:#fff;color:#047857}.linkbtn{background:none;color:#2563eb;padding:5px}
-.notice{padding:13px;border-radius:13px;font-size:14px}.ok{background:#ecfdf5;color:#047857}.err{background:#fef2f2;color:#b91c1c}.info{background:#eff6ff;color:#1d4ed8}.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-.modal-bg{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.modal{width:min(100%,440px);background:#fff;border-radius:20px;padding:18px}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.profile-switch-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.profile-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.current-profile{display:flex;align-items:center;gap:12px;min-width:0}
-.mini-avatar{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:25px;flex:0 0 auto;box-shadow:inset 0 0 0 2px #ffffff3b}
-.profile-name-now{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --surface-hover:#f1f5f9;
+  --text:#0f172a;
+  --text-soft:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --primary:#2563eb;
+  --primary-soft:#eff6ff;
+  --primary-text:#1d4ed8;
+  --emerald:#059669;
+  --emerald-bright:#10b981;
+  --emerald-soft:#ecfdf5;
+  --emerald-text:#047857;
+  --amber:#d97706;
+  --amber-soft:#fffbeb;
+  --amber-text:#92400e;
+  --red:#dc2626;
+  --red-soft:#fef2f2;
+  --red-text:#b91c1c;
+  --hero-bg:linear-gradient(135deg,#0f172a 0%,#132a4a 58%,#065f46 100%);
+  --season-accent:#10b981;
+  --nav-bg:rgba(255,255,255,0.92);
+  --topbar-bg:rgba(241,245,249,0.88);
+  --shadow-sm:0 2px 8px rgba(15,23,42,0.05);
+  --shadow-md:0 10px 28px rgba(15,23,42,0.09);
+  --shadow-lg:0 20px 50px rgba(15,23,42,0.22);
+  --radius:20px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
 
-/* Seletor de perfis inspirado na experiência de streaming */
-#profileChooserView{position:relative;z-index:2;min-height:100vh;background:linear-gradient(180deg,#141414f7,#0b0b0bf7);color:#fff;display:flex;align-items:center;justify-content:center;padding:26px 18px}
-.profile-chooser-shell{width:min(100%,980px);text-align:center}
-.profile-chooser-shell h1{font-size:clamp(28px,5vw,48px);font-weight:500;margin-bottom:10px}
-.profile-chooser-shell .chooser-sub{color:#b3b3b3;margin-bottom:30px}
-.profile-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 20px;margin:0 auto 32px}
-.profile-tile{width:150px;background:transparent;color:#b3b3b3;padding:0;border-radius:0;position:relative}
-.profile-avatar{width:150px;height:150px;border-radius:8px;display:grid;place-items:center;font-size:72px;transition:transform .18s ease,border-color .18s ease,filter .18s ease;box-shadow:inset 0 0 0 3px transparent;overflow:hidden;position:relative}
-.profile-tile .profile-label{display:block;margin-top:10px;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.profile-tile:hover .profile-avatar,.profile-tile:focus-visible .profile-avatar{transform:scale(1.055);box-shadow:inset 0 0 0 3px #fff;filter:brightness(1.05)}
+[data-theme="dark"]{
+  --bg:#0b1120;
+  --surface:#111827;
+  --surface-2:#1e293b;
+  --surface-hover:#263348;
+  --text:#f8fafc;
+  --text-soft:#cbd5e1;
+  --muted:#94a3b8;
+  --line:#1f2937;
+  --line-strong:#334155;
+  --primary:#3b82f6;
+  --primary-soft:rgba(59,130,246,0.16);
+  --primary-text:#93c5fd;
+  --emerald:#10b981;
+  --emerald-bright:#34d399;
+  --emerald-soft:rgba(16,185,129,0.15);
+  --emerald-text:#6ee7b7;
+  --amber:#f59e0b;
+  --amber-soft:rgba(245,158,11,0.16);
+  --amber-text:#fcd34d;
+  --red:#f87171;
+  --red-soft:rgba(239,68,68,0.16);
+  --red-text:#fca5a5;
+  --nav-bg:rgba(17,24,39,0.92);
+  --topbar-bg:rgba(11,17,32,0.86);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.28);
+  --shadow-md:0 12px 30px rgba(0,0,0,0.42);
+  --shadow-lg:0 24px 60px rgba(0,0,0,0.6);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+  transition:background .25s ease,color .2s ease;
+}
+
+.hidden{display:none!important}
+h1,h2,h3,p{margin-top:0}
+button,input,select{font-family:inherit}
+button{
+  border:0;
+  border-radius:14px;
+  padding:13px 16px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  transition:transform .12s ease,opacity .15s ease,background .15s ease,border-color .15s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+button:active:not(:disabled){transform:scale(0.97)}
+button:disabled{opacity:.55;cursor:not-allowed}
+
+input,select{
+  width:100%;
+  border:1.5px solid var(--line-strong);
+  border-radius:14px;
+  padding:14px 15px;
+  font-size:16px;
+  background:var(--surface-2);
+  color:var(--text);
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+input:focus,select:focus{
+  border-color:var(--primary);
+  background:var(--surface);
+  box-shadow:0 0 0 4px rgba(37,99,235,0.16);
+}
+input::placeholder{color:var(--muted)}
+
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:11px}
+.label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.full{width:100%}
+.gap8{display:grid;gap:8px}
+.gap12{display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mb{margin-bottom:14px}
+
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-emerald{background:var(--emerald);color:#fff}
+.btn-emerald:hover{filter:brightness(1.06)}
+.btn-outline{background:transparent;border:1.5px solid var(--line-strong);color:var(--text)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary-text)}
+.btn-soft{background:var(--surface-2);color:var(--text-soft);border:1px solid var(--line)}
+.btn-soft:hover{background:var(--surface-hover)}
+.btn-danger{background:var(--red-soft);color:var(--red-text)}
+.btn-danger-solid{background:#dc2626;color:#fff}
+.icon-btn{
+  width:40px;height:40px;padding:0;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);color:var(--text);
+  flex:0 0 auto;
+}
+.icon-btn:hover{background:var(--surface-hover)}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow-sm);
+}
+
+.notice{
+  padding:13px 14px;
+  border-radius:14px;
+  font-size:14px;
+  line-height:1.45;
+  font-weight:500;
+}
+.notice.ok{background:var(--emerald-soft);color:var(--emerald-text)}
+.notice.err{background:var(--red-soft);color:var(--red-text)}
+.notice.info{background:var(--primary-soft);color:var(--primary-text)}
+.notice.warn{background:var(--amber-soft);color:var(--amber-text);border:1px solid rgba(245,158,11,0.35)}
+
+/* ===== SEASONAL MONTHLY BACKGROUND ===== */
+#seasonBg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  opacity:0;transition:opacity .6s ease;
+  background:
+    radial-gradient(circle at calc(18% + var(--hx,0px)) calc(14% + var(--hy,0px)),var(--season-a,transparent),transparent 42%),
+    radial-gradient(circle at calc(84% - var(--hx,0px)) calc(76% - var(--hy,0px)),var(--season-b,transparent),transparent 44%),
+    linear-gradient(135deg,var(--season-c,transparent),transparent 60%);
+}
+#seasonBg.active{opacity:1}
+#seasonBg .season-orb{
+  position:absolute;border-radius:50%;filter:blur(8px);opacity:.22;
+  animation:seasonPulse 8s ease-in-out infinite alternate;
+}
+#seasonBg .season-item{
+  position:absolute;top:110%;left:var(--x);font-size:var(--size);
+  opacity:var(--opacity);
+  animation:seasonFloat var(--dur) linear infinite;
+  animation-delay:var(--delay);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+  will-change:transform,top;
+}
+#seasonBg .season-item:nth-child(3n){animation-name:seasonFloatSwing}
+#seasonBg .season-item:nth-child(4n){animation-direction:reverse}
+.season-spark{
+  position:fixed;z-index:9;left:var(--sx);top:var(--sy);font-size:22px;
+  pointer-events:none;animation:seasonSpark .85s ease-out forwards;
+  transform:translate(-50%,-50%);
+}
+@keyframes seasonFloat{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(var(--drift),-130vh,0) rotate(360deg)}}
+@keyframes seasonFloatSwing{0%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(var(--drift),-65vh,0) rotate(14deg)}100%{transform:translate3d(calc(var(--drift) * -.35),-130vh,0) rotate(-10deg)}}
+@keyframes seasonPulse{from{transform:scale(.85);opacity:.12}to{transform:scale(1.16);opacity:.28}}
+@keyframes seasonSpark{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.65);opacity:0}}
+@media (prefers-reduced-motion:reduce){#seasonBg .season-item,#seasonBg .season-orb{animation:none!important}.season-spark{display:none!important}}
+
+.season-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.22);
+  color:#fff;
+  margin-bottom:10px;
+  backdrop-filter:blur(6px);
+}
+.season-pill-login{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:999px;
+  font-size:12px;font-weight:700;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--text-soft);
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ===== LOGIN VIEW ===== */
+.login-wrap{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:calc(20px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+  position:relative;
+  z-index:1;
+}
+.login-card{
+  width:min(100%,420px);
+  padding:28px 24px;
+  border-radius:26px;
+  box-shadow:var(--shadow-md);
+  backdrop-filter:blur(10px);
+}
+.brand-badge{
+  width:68px;height:68px;
+  margin:0 auto 14px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 12px 28px rgba(15,23,42,0.22);
+}
+.brand-badge img{width:100%;height:100%;display:block}
+.login-title{font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px;text-align:center}
+.login-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:22px;line-height:1.45}
+.input-wrap{position:relative}
+.input-wrap input{padding-right:48px}
+.pw-toggle{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;padding:0;border-radius:10px;
+  background:transparent;color:var(--muted);font-size:16px;
+}
+.pw-toggle:active{transform:translateY(-50%) scale(0.95)}
+.login-install-pill{
+  margin-top:16px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:13px;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ===== PROFILE CHOOSER ===== */
+#profileChooserView{
+  position:relative;
+  z-index:2;
+  min-height:100dvh;
+  background:radial-gradient(circle at top,#1e293b 0%,#0b1120 65%,#060912 100%);
+  color:#f8fafc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(72px + var(--safe-top)) 18px calc(32px + var(--safe-bottom));
+}
+.chooser-top{
+  position:fixed;
+  top:calc(12px + var(--safe-top));
+  left:16px;right:16px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:5;max-width:960px;margin:auto;
+}
+.chooser-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.chooser-brand img{width:32px;height:32px;border-radius:9px}
+.chooser-top-btns{display:flex;gap:8px}
+.chooser-top button{
+  background:rgba(255,255,255,0.1);color:#f1f5f9;
+  padding:9px 13px;font-size:13px;border-radius:12px;backdrop-filter:blur(8px);
+}
+.profile-chooser-shell{width:min(100%,920px);text-align:center}
+.profile-chooser-shell h1{font-size:clamp(26px,5.5vw,42px);font-weight:800;letter-spacing:-0.02em;margin-bottom:8px}
+.profile-chooser-shell .chooser-sub{color:#94a3b8;margin-bottom:30px;font-size:15px}
+.profile-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 18px;margin:0 auto 30px}
+.profile-tile{width:136px;background:transparent;color:#cbd5e1;padding:0;border-radius:0;flex-direction:column;gap:10px}
+.profile-avatar{
+  width:136px;height:136px;border-radius:24px;display:grid;place-items:center;font-size:62px;
+  transition:transform .18s ease,box-shadow .18s ease;
+  box-shadow:0 12px 26px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(255,255,255,0.16);
+  overflow:hidden;position:relative;
+}
+.profile-tile .profile-label{display:block;width:100%;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-tile:hover .profile-avatar,.profile-tile:focus-visible .profile-avatar{transform:scale(1.05);box-shadow:0 16px 34px rgba(0,0,0,0.45),inset 0 0 0 3px #fff}
 .profile-tile:hover,.profile-tile:focus-visible{color:#fff;outline:none}
-.add-avatar{background:#2b2b2b;color:#cfcfcf;font-size:74px;font-weight:200}
-.profile-manage-overlay{position:absolute;inset:0;border-radius:8px;background:#000a;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px}
-.profile-manage-overlay button{width:44px;height:44px;border-radius:50%;padding:0;font-size:19px;background:#ffffffea;color:#111;display:grid;place-items:center;border:2px solid transparent}
-.profile-manage-overlay button:hover,.profile-manage-overlay button:focus-visible{transform:scale(1.06);border-color:#fff;outline:none}
+.add-avatar{background:rgba(255,255,255,0.08);color:#cbd5e1;font-size:56px;font-weight:300;border:2px dashed rgba(255,255,255,0.22)}
+.profile-manage-overlay{position:absolute;inset:0;border-radius:24px;background:rgba(0,0,0,0.72);display:flex;align-items:center;justify-content:center;gap:8px;padding:8px}
+.profile-manage-overlay button{width:38px;height:38px;border-radius:50%;padding:0;font-size:16px;background:#fff;color:#0f172a}
 .profile-manage-overlay button.photo{background:#dbeafe;color:#1d4ed8}
 .profile-manage-overlay button.danger{background:#ef4444;color:#fff}
-.chooser-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.chooser-btn{background:transparent;border:1px solid #808080;color:#b3b3b3;border-radius:2px;padding:10px 18px;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
-.chooser-btn:hover,.chooser-btn:focus-visible{border-color:#fff;color:#fff}
-.chooser-btn.done{background:#fff;color:#111;border-color:#fff}
-.chooser-top{position:absolute;top:16px;right:16px;display:flex;gap:8px}
-.chooser-top button{background:#ffffff12;color:#eee;padding:8px 10px}
-@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}.header{flex-direction:column}.right{text-align:left}.account-grid{grid-template-columns:1fr 1fr}.kpi{min-height:92px}.profile-switch-card{align-items:stretch;flex-direction:column}.profile-actions{justify-content:stretch}.profile-actions button{flex:1}.profile-avatar{width:120px;height:120px;font-size:58px}.profile-tile{width:120px}.profile-grid{gap:22px 16px}.profile-tile .profile-label{font-size:15px}}
-@media(max-width:420px){.profile-avatar{width:105px;height:105px;font-size:50px}.profile-tile{width:105px}.profile-grid{gap:20px 14px}.profile-chooser-shell h1{font-size:28px}.chooser-actions{gap:8px}.chooser-btn{font-size:12px;padding:10px 12px}}
+.chooser-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);color:#e2e8f0;border-radius:999px;padding:11px 22px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.chooser-btn.done{background:#fff;color:#0f172a;border-color:#fff}
 
 .profile-avatar img,.mini-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.mini-avatar{overflow:hidden}
 #avatarInput{display:none}
-#savingMessage{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font-size:13px;box-shadow:0 8px 28px #0005}
-.saving-dialog{position:fixed;inset:0;background:#0008;z-index:35;display:flex;align-items:center;justify-content:center;padding:18px}
-.saving-card{width:min(100%,520px);background:#fff;border-radius:22px;padding:24px;text-align:center;box-shadow:0 18px 50px #0004}
-.saving-icon{font-size:42px;margin-bottom:8px}
-.saving-card h2{margin-bottom:8px}
-.saving-quote{font-size:18px;line-height:1.5;color:#334155;margin:12px 0 18px}
-.saving-tip{font-size:13px;color:#64748b;margin-bottom:18px}
-.economy-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#eff6ff,#ffffff 52%,#ecfdf5);border-color:#bfdbfe}
-.economy-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-75px;top:-90px;background:#10b98114;pointer-events:none}
-.economy-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
-.economy-card-title{font-weight:800;font-size:16px}.economy-quote{font-size:17px;line-height:1.5;font-weight:700;color:#0f172a;margin:0 0 8px}
-.economy-tip{font-size:13px;line-height:1.45;color:#475569;margin:0}.economy-refresh{white-space:nowrap;background:#fff;border:1px solid #bfdbfe;color:#1d4ed8;padding:9px 11px}
-.health-card{display:flex;align-items:center;justify-content:space-between;gap:14px}.health-main{min-width:0}.health-value{font-weight:900;font-size:22px;margin-top:3px}.health-note{font-size:13px;color:#64748b;margin-top:4px}
-.health-badge{flex:0 0 auto;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800}.health-good{background:#ecfdf5;color:#047857}.health-mid{background:#fffbeb;color:#92400e}.health-high{background:#fef2f2;color:#b91c1c}.health-neutral{background:#f1f5f9;color:#475569}
-@media(max-width:520px){.economy-card-head,.health-card{align-items:stretch;flex-direction:column}.economy-refresh{width:100%}}
 
-/* Fundo interativo de feriados */
-#holidayBg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s ease;background:
-  radial-gradient(circle at calc(20% + var(--hx,0px)) calc(18% + var(--hy,0px)),var(--holiday-a,#16a34a33),transparent 34%),
-  radial-gradient(circle at calc(80% - var(--hx,0px)) calc(72% - var(--hy,0px)),var(--holiday-b,#facc1533),transparent 36%),
-  linear-gradient(135deg,var(--holiday-c,#ffffff22),transparent 55%)}
-#holidayBg.active{opacity:1}
-#holidayBg .holiday-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.2;animation:holidayPulse 7s ease-in-out infinite alternate}
-#holidayBg .holiday-item{position:absolute;top:110%;left:var(--x);font-size:var(--size);opacity:var(--opacity);animation:holidayFloat var(--dur) linear infinite;animation-delay:var(--delay);filter:drop-shadow(0 4px 8px #0002);will-change:transform,top}
-#holidayBg .holiday-item:nth-child(3n){animation-name:holidayFloatSwing}
-#holidayBg .holiday-item:nth-child(4n){animation-direction:reverse}
-#holidayBg .holiday-title{position:absolute;right:18px;bottom:16px;max-width:min(82vw,430px);padding:10px 14px;border:1px solid #ffffff55;border-radius:999px;background:#ffffffc7;backdrop-filter:blur(9px);color:#0f172a;font-size:13px;font-weight:800;box-shadow:0 8px 30px #0001}
-#loginView,#profileChooserView,#appView{position:relative;z-index:1}
-.holiday-spark{position:fixed;z-index:9;left:var(--sx);top:var(--sy);font-size:24px;pointer-events:none;animation:holidaySpark .9s ease-out forwards;transform:translate(-50%,-50%)}
-@keyframes holidayFloat{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(var(--drift),-130vh,0) rotate(360deg)}}
-@keyframes holidayFloatSwing{0%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(var(--drift),-65vh,0) rotate(15deg)}100%{transform:translate3d(calc(var(--drift) * -.35),-130vh,0) rotate(-10deg)}}
-@keyframes holidayPulse{from{transform:scale(.8);opacity:.10}to{transform:scale(1.18);opacity:.28}}
-@keyframes holidaySpark{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.7);opacity:0}}
-@media (prefers-reduced-motion:reduce){#holidayBg .holiday-item,#holidayBg .holiday-orb{animation:none!important}.holiday-spark{display:none!important}}
+/* ===== APP SHELL ===== */
+#appView{
+  position:relative;z-index:1;min-height:100dvh;
+  padding-bottom:calc(88px + var(--safe-bottom));
+}
+.app-topbar{
+  position:sticky;top:0;z-index:15;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + var(--safe-top)) 16px 10px;
+}
+.topbar-inner{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar-profile{display:flex;align-items:center;gap:10px;background:transparent;padding:4px 8px 4px 4px;border-radius:14px;color:var(--text);min-width:0;text-align:left}
+.topbar-profile:hover{background:var(--surface-hover)}
+.mini-avatar{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:0 0 auto;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.3)}
+.topbar-name{font-weight:800;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
+.topbar-date{font-size:11px;color:var(--muted);font-weight:600}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.sync-pill{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.sync-pill.offline{background:var(--amber-soft);color:var(--amber-text);border-color:transparent}
 
+.app-main{max-width:720px;margin:0 auto;padding:16px 16px 24px}
+
+.install-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(135deg,var(--primary-soft),var(--emerald-soft));
+  border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;
+}
+.install-banner-left{display:flex;align-items:center;gap:10px;min-width:0}
+.install-banner-left img{width:38px;height:38px;border-radius:10px;flex:0 0 auto}
+.install-banner-title{font-weight:800;font-size:14px}
+.install-banner-sub{font-size:12px;color:var(--muted)}
+
+/* Hero Balance Card */
+.hero-card{
+  background:var(--hero-bg);
+  color:#fff;
+  border-radius:24px;
+  padding:20px;
+  margin-bottom:14px;
+  box-shadow:0 14px 32px rgba(15,23,42,0.22);
+  position:relative;
+  overflow:hidden;
+  transition:background .35s ease;
+}
+.hero-card:after{
+  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  right:-65px;top:-80px;
+  background:radial-gradient(circle,rgba(255,255,255,0.16),transparent 70%);
+  pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.hero-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,0.75)}
+.hero-eye{background:rgba(255,255,255,0.14);color:#fff;width:34px;height:34px;padding:0;border-radius:10px;font-size:15px}
+.hero-balance{font-size:clamp(28px,7vw,36px);font-weight:900;letter-spacing:-0.03em;margin:2px 0 16px}
+.hero-balance.negative{color:#fecaca}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-stat{
+  background:rgba(255,255,255,0.11);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:16px;padding:11px 13px;text-align:left;color:#fff;width:100%;display:block;
+}
+.hero-stat.clickable:hover{background:rgba(255,255,255,0.18)}
+.hero-stat-lbl{font-size:11px;color:rgba(255,255,255,0.82);font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.hero-stat-val{font-size:17px;font-weight:800;margin-top:4px;display:block}
+.hero-stat-val.green{color:#6ee7b7}
+.hero-stat-val.amber{color:#fde68a}
+
+/* KPI Grid */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi-card{padding:14px 15px}
+.kpi-val{font-size:20px;font-weight:900;margin-top:6px;letter-spacing:-0.02em}
+
+/* Progress Ring + Projection Charts */
+.analytics-row{display:flex;align-items:center;gap:16px}
+.ring-wrap{position:relative;width:86px;height:86px;flex:0 0 auto}
+.ring-wrap svg{width:86px;height:86px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--surface-2);stroke-width:9}
+.ring-fg{fill:none;stroke:var(--season-accent);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
+.ring-center{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:16px}
+.analytics-stats{flex:1;min-width:0;display:grid;gap:6px}
+.analytics-line{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+
+.forecast-bars{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  align-items:end;
+  height:126px;
+  padding-top:18px;
+  margin-top:6px;
+}
+.f-col{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.f-val{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.f-bar-wrap{width:100%;height:74px;background:var(--surface-2);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+.f-bar{width:100%;border-radius:10px;background:linear-gradient(180deg,var(--primary),var(--season-accent));transition:height .4s ease;min-height:4px}
+.f-bar.zero{background:var(--emerald-soft);min-height:4px}
+.f-lbl{font-size:11px;font-weight:800;color:var(--text-soft);text-transform:capitalize}
+
+/* Health Card */
+.health-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.health-pct{font-size:24px;font-weight:900;letter-spacing:-0.02em}
+.health-badge{border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.health-good{background:var(--emerald-soft);color:var(--emerald-text)}
+.health-mid{background:var(--amber-soft);color:var(--amber-text)}
+.health-high{background:var(--red-soft);color:var(--red-text)}
+.health-neutral{background:var(--surface-2);color:var(--muted)}
+.meter{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:10px}
+.meter-fill{height:100%;border-radius:999px;transition:width .35s ease,background .25s ease;width:0%}
+.health-note{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+
+/* Economy Card */
+.economy-card{background:linear-gradient(135deg,var(--primary-soft),var(--surface) 55%,var(--emerald-soft))}
+.economy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.economy-quote{font-size:15px;font-weight:700;line-height:1.45;margin-bottom:6px;color:var(--text)}
+.economy-tip{font-size:13px;color:var(--muted);margin:0;line-height:1.4}
+.economy-refresh{padding:7px 11px;font-size:12px;border-radius:10px}
+
+/* Accounts Tab */
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:16px;margin-bottom:10px}
+.seg-btn{background:transparent;color:var(--muted);padding:10px 12px;border-radius:12px;font-size:14px;font-weight:700}
+.seg-btn.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,0.28)}
+.search-box{margin-bottom:10px;position:relative}
+.search-box input{padding-left:40px;background:var(--surface)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:15px}
+
+.sort-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.sort-chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-soft);
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* Account Card */
+.account-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;
+  margin-bottom:10px;box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.account-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+.account-card:active{transform:scale(0.99)}
+.acc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.acc-title{font-size:16px;font-weight:800;line-height:1.25}
+.acc-sub{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
+.acc-eta{font-size:11px;color:var(--emerald-text);font-weight:700;margin-top:3px}
+.acc-pill{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--surface-2);color:var(--text-soft);white-space:nowrap}
+.acc-pill.done{background:var(--emerald-soft);color:var(--emerald-text)}
+.acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.acc-val{font-size:14px;font-weight:800;margin-top:2px}
+.progress{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:12px}
+.progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--season-accent));transition:width .3s ease}
+.pay-btn{width:100%;margin-top:12px;background:var(--emerald-soft);color:var(--emerald-text);border:1px solid rgba(16,185,129,0.28);padding:11px 14px;font-size:14px}
+.pay-btn:hover{background:var(--emerald);color:#fff}
+
+.empty-state{text-align:center;padding:32px 18px;color:var(--muted)}
+.empty-icon{font-size:38px;margin-bottom:8px}
+
+/* Settings / Profile Tab */
+.menu-list{display:grid;gap:8px}
+.menu-item{
+  width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px;color:var(--text);justify-content:space-between;font-weight:700;font-size:15px;box-shadow:var(--shadow-sm);
+}
+.menu-item:hover{background:var(--surface-hover)}
+.menu-left{display:flex;align-items:center;gap:12px;text-align:left}
+.menu-ic{width:36px;height:36px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.menu-sub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.menu-item.danger{color:var(--red-text);border-color:rgba(239,68,68,0.25)}
+.menu-item.danger .menu-ic{background:var(--red-soft)}
+
+/* Season Picker Grid */
+.season-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px;max-height:52dvh;overflow-y:auto;padding:2px}
+.season-opt{
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 12px;text-align:left;justify-content:flex-start;color:var(--text);
+  font-size:13px;font-weight:700;
+}
+.season-opt.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-text)}
+.season-opt-sub{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+
+/* ===== BOTTOM NAVIGATION BAR ===== */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding:8px 12px calc(8px + var(--safe-bottom));
+}
+.bottom-nav-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr auto 1fr;align-items:center;gap:6px}
+.nav-tab{background:transparent;color:var(--muted);flex-direction:column;gap:3px;padding:6px 4px;border-radius:14px;font-size:11px;font-weight:700}
+.nav-tab svg{width:22px;height:22px;stroke-width:2.1}
+.nav-tab.active{color:var(--primary)}
+.nav-fab{
+  width:52px;height:52px;padding:0;border-radius:18px;
+  background:linear-gradient(135deg,var(--primary),var(--season-accent));
+  color:#fff;font-size:26px;box-shadow:0 8px 20px rgba(37,99,235,0.35);margin:0 6px;
+}
+
+/* ===== BOTTOM SHEET / MODALS ===== */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(2,6,23,0.62);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:40;animation:fadeIn .16s ease;
+}
+.modal{
+  width:min(100%,480px);background:var(--surface);color:var(--text);
+  border-radius:26px 26px 0 0;padding:12px 20px calc(22px + var(--safe-bottom));
+  box-shadow:var(--shadow-lg);max-height:92dvh;overflow-y:auto;
+  animation:sheetUp .2s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-handle{width:42px;height:5px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px}
+@media(min-width:640px){
+  .modal-bg{align-items:center;padding:18px}
+  .modal{border-radius:24px;padding:22px}
+  .sheet-handle{display:none}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.installment-preview{
+  background:var(--primary-soft);color:var(--primary-text);border-radius:12px;
+  padding:10px 13px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;
+}
+.ios-steps{display:grid;gap:10px;margin:14px 0 18px}
+.ios-step{display:flex;align-items:center;gap:12px;background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4}
+.ios-num{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+
+/* Toast Notification */
+#toastHost{position:fixed;left:50%;bottom:calc(86px + var(--safe-bottom));transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,380px);pointer-events:none}
+.toast{background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.3);text-align:center;animation:sheetUp .18s ease}
+[data-theme="dark"] .toast{background:#f8fafc;color:#0f172a}
+.toast.ok{background:#059669;color:#fff}
+.toast.err{background:#dc2626;color:#fff}
+
+@media(max-width:420px){
+  .profile-avatar{width:112px;height:112px;font-size:50px}
+  .profile-tile{width:112px}
+  .acc-val{font-size:13px}
+}
 </style>
 </head>
 <body>
 
-<div id="holidayBg" aria-hidden="true"></div>
+<div id="seasonBg" aria-hidden="true"></div>
+<div id="toastHost" aria-live="polite"></div>
 
-
+<!-- ===== LOGIN VIEW ===== -->
 <div id="loginView" class="login-wrap">
+  <div id="loginSeasonPill" class="season-pill-login hidden"></div>
   <div class="card login-card">
-    <div class="center">
-      <div style="font-size:38px">💰</div>
-      <h1>Planejamento Financeiro</h1>
-      <p class="muted">Cada cadastro tem dados próprios e separados.</p>
+    <div class="brand-badge">
+      <img src="./icons/icon-192.png" alt="Planejamento Financeiro">
     </div>
+    <h1 class="login-title">Planejamento Financeiro</h1>
+    <p class="login-sub">Seus perfis, contas e parcelas sincronizados com segurança.</p>
     <div class="gap12">
-      <input id="email" type="email" autocomplete="email" placeholder="E-mail">
-      <input id="senha" type="password" autocomplete="current-password" placeholder="Senha (mínimo 6 caracteres)">
-      <button id="entrar" class="btn-blue full">Entrar</button>
-      <button id="criar" class="btn-outline full">Criar conta</button>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="Seu e-mail">
+      <div class="input-wrap">
+        <input id="senha" type="password" autocomplete="current-password" placeholder="Senha (mínimo 6 caracteres)">
+        <button id="toggleSenha" class="pw-toggle" type="button" aria-label="Mostrar ou ocultar senha">👁️</button>
+      </div>
+      <button id="entrar" class="btn-primary full" type="button">Entrar</button>
+      <button id="criar" class="btn-outline full" type="button">Criar conta</button>
       <div id="msg" class="notice info">Sistema pronto. Preencha e-mail e senha.</div>
     </div>
   </div>
+  <button id="loginInstallBtn" class="login-install-pill hidden" type="button">📲 Instalar aplicativo no celular</button>
 </div>
 
+<!-- ===== PROFILE CHOOSER VIEW ===== -->
 <div id="profileChooserView" class="hidden">
   <div class="chooser-top">
-    <button id="chooserCopyLink" type="button">Compartilhar link</button>
-    <button id="chooserLogout" type="button">Sair</button>
+    <div class="chooser-brand">
+      <img src="./icons/icon-192.png" alt="">
+      <span>Finanças</span>
+    </div>
+    <div class="chooser-top-btns">
+      <button id="chooserCopyLink" type="button">Compartilhar</button>
+      <button id="chooserLogout" type="button">Sair</button>
+    </div>
   </div>
   <div class="profile-chooser-shell">
     <h1>Quem vai organizar as finanças?</h1>
     <p class="chooser-sub">Escolha um perfil. Cada um mantém renda, contas e parcelas separadas.</p>
     <div id="profileGrid" class="profile-grid" aria-live="polite"></div>
-    <div class="chooser-actions">
+    <div>
       <button id="gerenciarPerfis" class="chooser-btn" type="button">Gerenciar perfis</button>
     </div>
   </div>
@@ -142,147 +629,639 @@ button:disabled{opacity:.6;cursor:wait}.btn-blue{background:var(--blue);color:#f
 
 <input id="avatarInput" type="file" accept="image/*">
 
-<div id="savingDialog" class="saving-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="savingTitle">
-  <div class="saving-card">
-    <div class="saving-icon">💰</div>
-    <h2 id="savingTitle">Comece cuidando do seu futuro</h2>
-    <div id="savingQuote" class="saving-quote"></div>
-    <div id="savingTip" class="saving-tip"></div>
-    <button id="savingContinue" class="btn-blue" type="button">Ver meu planejamento</button>
-  </div>
-</div>
-
+<!-- ===== APP VIEW ===== -->
 <div id="appView" class="hidden">
-  <div class="wrap">
-    <header class="header">
-      <div>
-        <h1 style="margin-bottom:4px">💰 Planejamento Financeiro</h1>
-        <div id="perfilHeader" style="font-weight:700;margin-bottom:3px">Perfil: —</div>
-        <div id="dataHoje" class="muted small"></div>
-      </div>
-      <div class="right">
-        <button id="copiarLink" style="margin-top:8px;background:#ffffff12;color:white;padding:7px 9px">Copiar link</button>
-        <button id="atualizar" style="margin-top:8px;background:#ffffff12;color:white;padding:7px 9px">Atualizar</button>
-        <button id="sair" style="margin-top:8px;background:#ffffff12;color:white;padding:7px 9px">Sair</button>
-      </div>
-    </header>
-
-    <section class="card mb profile-switch-card">
-      <div class="current-profile">
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <button id="topbarProfileBtn" class="topbar-profile" type="button" title="Trocar perfil">
         <div id="miniAvatar" class="mini-avatar" aria-hidden="true">🙂</div>
         <div style="min-width:0">
-          <div class="label">PERFIL ATUAL</div>
-          <div id="perfilNomeDashboard" class="profile-name-now">—</div>
-          <div class="muted small">Este painel mostra somente os dados deste perfil.</div>
+          <div id="perfilNomeDashboard" class="topbar-name">—</div>
+          <div id="dataHoje" class="topbar-date"></div>
+        </div>
+      </button>
+      <div class="topbar-actions">
+        <span id="sync" class="sync-pill">☁️ Online</span>
+        <button id="atualizar" class="icon-btn" type="button" aria-label="Sincronizar agora" title="Atualizar">↻</button>
+        <button id="themeBtnTop" class="icon-btn" type="button" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Install App Banner -->
+    <div id="installBanner" class="install-banner hidden">
+      <div class="install-banner-left">
+        <img src="./icons/icon-192.png" alt="">
+        <div style="min-width:0">
+          <div class="install-banner-title">Instalar no celular</div>
+          <div class="install-banner-sub">Abra em tela cheia como um app</div>
         </div>
       </div>
-      <div class="profile-actions">
-        <button id="trocarPerfil" class="btn-soft" type="button">Trocar perfil</button>
-      </div>
-    </section>
+      <button id="installBannerBtn" class="btn-primary" style="padding:9px 14px;font-size:13px" type="button">Instalar</button>
+    </div>
 
-    <section class="card mb economy-card" aria-labelledby="economyTitle">
-      <div class="economy-card-head">
-        <div>
-          <div class="label">ECONOMIA DO PERFIL</div>
-          <div id="economyTitle" class="economy-card-title">💡 Frase de economia</div>
-        </div>
-        <button id="novaFrase" class="economy-refresh" type="button">↻ Nova frase</button>
-      </div>
-      <p id="profileSavingQuote" class="economy-quote">Organize hoje para ter mais liberdade amanhã.</p>
-      <p id="profileSavingTip" class="economy-tip">Dica: acompanhe suas parcelas antes de assumir uma nova.</p>
-    </section>
-
+    <!-- Legacy Local Import Banner -->
     <div id="importBox" class="notice warn mb hidden">
       <b>Encontramos contas antigas salvas neste aparelho.</b>
-      <div id="importText" class="small" style="margin:5px 0 10px"></div>
+      <div id="importText" class="small" style="margin:6px 0 12px"></div>
       <div class="row">
-        <button id="importar" class="btn-green">Importar para este perfil</button>
-        <button id="naoImportar" class="btn-soft">Não agora</button>
+        <button id="importar" class="btn-emerald" style="flex:1;padding:10px" type="button">Importar agora</button>
+        <button id="naoImportar" class="btn-soft" style="padding:10px 14px" type="button">Depois</button>
       </div>
     </div>
 
-    <section id="rendaCard" class="card mb income-card" role="button" tabindex="0" aria-label="Editar renda mensal deste perfil">
-      <div class="income-card-head">
-        <div>
-          <div class="label">RENDA MENSAL DESTE PERFIL</div>
-          <div id="rendaDisplay" class="income-value">Não informada</div>
+    <!-- TAB 1: INÍCIO -->
+    <section id="tabHome">
+      <div class="hero-card">
+        <button id="heroSeasonPill" class="season-pill hidden" type="button" title="Alterar tema do mês"></button>
+        <div class="hero-top">
+          <span class="hero-label">Saldo livre do mês</span>
+          <button id="togglePrivacy" class="hero-eye" type="button" aria-label="Ocultar ou mostrar valores">👁️</button>
         </div>
-        <span class="muted tiny income-edit-hint">Toque para editar</span>
+        <div id="sobra" class="hero-balance">—</div>
+        <div class="hero-stats">
+          <button id="rendaCard" class="hero-stat clickable" type="button" aria-label="Editar renda mensal deste perfil">
+            <span class="hero-stat-lbl"><span>Renda mensal</span><span>✎</span></span>
+            <span id="rendaDisplay" class="hero-stat-val green">Não informada</span>
+          </button>
+          <div class="hero-stat">
+            <span class="hero-stat-lbl">A pagar no mês</span>
+            <span id="mensal" class="hero-stat-val amber">R$ 0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="label">Saldo devedor</div>
+          <div id="devedor" class="kpi-val" style="color:var(--red)">R$ 0,00</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="label">Contas ativas</div>
+          <div id="ativas" class="kpi-val">0</div>
+        </div>
+      </div>
+
+      <!-- Progresso Geral (Donut) -->
+      <div class="card mb">
+        <div class="label" style="margin-bottom:10px">Progresso geral das contas ativas</div>
+        <div class="analytics-row">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle id="ringFg" class="ring-fg" cx="50" cy="50" r="40" stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+            </svg>
+            <div id="ringPct" class="ring-center">0%</div>
+          </div>
+          <div class="analytics-stats">
+            <div class="analytics-line"><span class="muted">Já pago</span><b id="totalPagoAtivas" style="color:var(--emerald)">R$ 0,00</b></div>
+            <div class="analytics-line"><span class="muted">Falta pagar</span><b id="totalFaltaAtivas" style="color:var(--red)">R$ 0,00</b></div>
+            <div class="analytics-line"><span class="muted">Quitadas</span><b id="totalQuitadasCount">0 conta(s)</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projeção dos Próximos 6 Meses -->
+      <div class="card mb">
+        <div class="row between" style="margin-bottom:4px">
+          <div class="label">Previsão dos próximos 6 meses</div>
+          <span id="forecastHint" class="tiny muted">Parcelas a vencer</span>
+        </div>
+        <div id="forecastBars" class="forecast-bars"></div>
+      </div>
+
+      <!-- Comprometimento da Renda -->
+      <div class="card mb" aria-live="polite">
+        <div class="label" style="margin-bottom:6px">Comprometimento da renda</div>
+        <div class="health-top">
+          <div id="healthValue" class="health-pct">—</div>
+          <div id="healthBadge" class="health-badge health-neutral">Sem renda</div>
+        </div>
+        <div class="meter"><div id="healthBar" class="meter-fill"></div></div>
+        <p id="healthNote" class="health-note">Informe sua renda mensal para acompanhar este indicador.</p>
+      </div>
+
+      <!-- Economia do Perfil -->
+      <div class="card mb economy-card" aria-labelledby="economyTitle">
+        <div class="economy-head">
+          <div>
+            <div class="label">Economia do perfil</div>
+            <div id="economyTitle" style="font-weight:800;font-size:15px">💡 Dica do dia</div>
+          </div>
+          <button id="novaFrase" class="btn-soft economy-refresh" type="button">↻ Nova</button>
+        </div>
+        <p id="profileSavingQuote" class="economy-quote">Organize hoje para ter mais liberdade amanhã.</p>
+        <p id="profileSavingTip" class="economy-tip">Dica: acompanhe suas parcelas antes de assumir uma nova.</p>
+      </div>
+
+      <div class="row between mb" style="margin-top:18px">
+        <h3 style="margin:0;font-size:17px">Contas em andamento</h3>
+        <button id="verTodasContas" class="btn-soft" style="padding:7px 12px;font-size:13px" type="button">Ver todas</button>
+      </div>
+      <div id="homePreviewList"></div>
+    </section>
+
+    <!-- TAB 2: CONTAS -->
+    <section id="tabContas" class="hidden">
+      <div class="segmented" role="tablist">
+        <button id="segAtivas" class="seg-btn active" type="button" role="tab" aria-selected="true">Ativas (<span id="countAtivas">0</span>)</button>
+        <button id="segQuitadas" class="seg-btn" type="button" role="tab" aria-selected="false">Quitadas (<span id="countQuitadas">0</span>)</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="buscaConta" type="search" placeholder="Buscar conta pelo nome...">
+      </div>
+      <div id="sortBar" class="sort-chips">
+        <button class="chip active" type="button" data-sort="recent">Padrão</button>
+        <button class="chip" type="button" data-sort="parcela">Maior parcela</button>
+        <button class="chip" type="button" data-sort="ending">Quase quitando</button>
+        <button class="chip" type="button" data-sort="restante">Maior saldo</button>
+      </div>
+      <div id="listaAtivas"></div>
+      <div id="listaQuitadas" class="hidden"></div>
+    </section>
+
+    <!-- TAB 3: PERFIL / MAIS -->
+    <section id="tabPerfil" class="hidden">
+      <div class="card mb">
+        <div class="row">
+          <div id="perfilTabAvatar" class="mini-avatar" style="width:56px;height:56px;font-size:28px;border-radius:16px">🙂</div>
+          <div style="min-width:0;flex:1">
+            <div class="label">Perfil ativo</div>
+            <div id="perfilTabNome" style="font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</div>
+            <div id="perfilTabEmail" class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-list">
+        <button id="trocarPerfil" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">👥</span>
+            <span>Trocar ou gerenciar perfis<span class="menu-sub">Adicionar foto, criar ou alternar perfil</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="editarRendaMenu" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">💵</span>
+            <span>Renda mensal<span id="rendaMenuSub" class="menu-sub">Toque para definir</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="seasonMenu" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic" id="seasonMenuIcon">🎄</span>
+            <span>Tema do mês<span id="seasonMenuSub" class="menu-sub">Automático (muda todo mês)</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="temaMenu" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic" id="temaMenuIcon">🌙</span>
+            <span>Modo claro / escuro<span id="temaMenuSub" class="menu-sub">Alternar aparência</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="exportSummaryMenu" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">📋</span>
+            <span>Copiar resumo financeiro<span class="menu-sub">Texto pronto para enviar no WhatsApp</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="exportCsvMenu" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">📊</span>
+            <span>Baixar planilha (CSV)<span class="menu-sub">Abrir no Excel ou Google Planilhas</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="instalarAppMenu" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">📲</span>
+            <span>Instalar aplicativo<span id="instalarAppSub" class="menu-sub">Adicionar à tela inicial do celular</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="copiarLink" class="menu-item" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">🔗</span>
+            <span>Compartilhar link<span class="menu-sub">Enviar para outra pessoa criar o cadastro dela</span></span>
+          </span>
+          <span class="muted">›</span>
+        </button>
+
+        <button id="sair" class="menu-item danger" type="button">
+          <span class="menu-left">
+            <span class="menu-ic">🚪</span>
+            <span>Sair da conta<span class="menu-sub">Encerrar sessão neste aparelho</span></span>
+          </span>
+          <span>›</span>
+        </button>
       </div>
     </section>
+  </main>
 
-    <section class="grid4">
-      <div class="card kpi"><div class="label">A PAGAR NO MÊS</div><b id="mensal" style="color:#d97706">R$ 0,00</b></div>
-      <div class="card kpi"><div class="label">SALDO DEVEDOR</div><b id="devedor" style="color:#dc2626">R$ 0,00</b></div>
-      <div class="card kpi"><div class="label">CONTAS ATIVAS</div><b id="ativas">0</b></div>
-      <div class="card kpi"><div class="label">SALDO LIVRE DO MÊS</div><b id="sobra" style="color:#2563eb">—</b></div>
-    </section>
-
-    <section class="card mb health-card" aria-live="polite">
-      <div class="health-main">
-        <div class="label">COMPROMETIMENTO DA RENDA COM PARCELAS</div>
-        <div id="healthValue" class="health-value">—</div>
-        <div id="healthNote" class="health-note">Informe sua renda mensal para acompanhar este indicador.</div>
-      </div>
-      <div id="healthBadge" class="health-badge health-neutral">Sem renda cadastrada</div>
-    </section>
-
-    <div class="row between mb">
-      <div><h2 style="margin-bottom:2px">Contas ativas</h2><div class="muted small">Somente do perfil selecionado.</div></div>
-      <button id="nova" class="btn-green">+ Nova conta</button>
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <button id="navHome" class="nav-tab active" type="button" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button id="navContas" class="nav-tab" type="button" data-tab="contas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+        <span>Contas</span>
+      </button>
+      <button id="nova" class="nav-fab" type="button" aria-label="Nova conta" title="Nova conta">+</button>
+      <button id="navPerfil" class="nav-tab" type="button" data-tab="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 5-5 8-5s6.4 1.2 8 5"/></svg>
+        <span>Perfil</span>
+      </button>
     </div>
-    <div id="listaAtivas"></div>
-
-    <h2 style="margin-top:22px;margin-bottom:10px">✅ Quitadas</h2>
-    <div id="listaQuitadas"></div>
-  </div>
+  </nav>
 </div>
 
-<div id="rendaModalBg" class="modal-bg hidden">
+<!-- ===== MODAL: RENDA MENSAL ===== -->
+<div id="rendaModalBg" class="modal-bg hidden" role="dialog" aria-modal="true">
   <div class="modal">
-    <div class="row between mb"><h3 style="margin:0">Editar renda mensal</h3><button id="fecharRenda" class="btn-soft" type="button">✕</button></div>
+    <div class="sheet-handle"></div>
+    <div class="row between mb">
+      <h3 style="margin:0;font-size:18px">Renda mensal</h3>
+      <button id="fecharRenda" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+    </div>
     <div class="gap12">
       <div>
-        <div class="label" style="margin-bottom:6px">RENDA MENSAL — <span id="rendaPerfilNome">PERFIL</span></div>
-        <input id="rendaEdit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 1800">
+        <div class="label" style="margin-bottom:6px">PERFIL — <span id="rendaPerfilNome">PERFIL</span></div>
+        <input id="rendaEdit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 2500.00">
       </div>
-      <button id="salvarRenda" class="btn-blue full" type="button">Salvar renda</button>
+      <button id="salvarRenda" class="btn-primary full" type="button">Salvar renda</button>
     </div>
   </div>
 </div>
 
-<div id="modalBg" class="modal-bg hidden">
+<!-- ===== MODAL: NOVA / EDITAR CONTA ===== -->
+<div id="modalBg" class="modal-bg hidden" role="dialog" aria-modal="true">
   <div class="modal">
-    <div class="row between mb"><h3 id="tituloModal" style="margin:0">Nova conta</h3><button id="fechar" class="btn-soft">✕</button></div>
+    <div class="sheet-handle"></div>
+    <div class="row between mb">
+      <h3 id="tituloModal" style="margin:0;font-size:18px">Nova conta</h3>
+      <button id="fechar" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+    </div>
     <input id="idEdit" type="hidden">
     <div class="gap12">
-      <input id="nome" placeholder="Descrição">
-      <input id="valor" type="number" min="0" step="0.01" placeholder="Valor total">
-      <div class="cols2">
-        <input id="parcelas" type="number" min="1" value="1" placeholder="Parcelas">
-        <input id="pagas" type="number" min="0" value="0" placeholder="Já pagas">
+      <div>
+        <div class="label" style="margin-bottom:6px">Descrição</div>
+        <input id="nome" placeholder="Ex.: Cartão, Celular, Faculdade">
       </div>
-      <button id="salvar" class="btn-blue full">Salvar</button>
-      <button id="excluir" class="btn-red full hidden">Excluir conta</button>
+      <div>
+        <div class="label" style="margin-bottom:6px">Valor total (R$)</div>
+        <input id="valor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 1200.00">
+      </div>
+      <div class="cols2">
+        <div>
+          <div class="label" style="margin-bottom:6px">Total de parcelas</div>
+          <input id="parcelas" type="number" min="1" inputmode="numeric" value="1">
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:6px">Já pagas</div>
+          <input id="pagas" type="number" min="0" inputmode="numeric" value="0">
+        </div>
+      </div>
+      <div id="parcelaPreview" class="installment-preview hidden">
+        <span>Valor por parcela</span>
+        <b id="parcelaPreviewVal">R$ 0,00</b>
+      </div>
+      <button id="salvar" class="btn-primary full" type="button">Salvar conta</button>
+      <button id="quitarTudo" class="btn-emerald full hidden" type="button">✓ Marcar conta como quitada</button>
+      <button id="excluir" class="btn-danger full hidden" type="button">Excluir conta</button>
     </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: TEMA DO MÊS (12 MESES) ===== -->
+<div id="seasonModalBg" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="row between mb">
+      <h3 style="margin:0;font-size:18px">Tema mensal automático</h3>
+      <button id="fecharSeason" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <p class="muted small" style="margin-bottom:10px">No modo <b>Automático</b>, o visual muda sozinho conforme o mês do ano. Você também pode testar qualquer mês abaixo:</p>
+    <div id="seasonGrid" class="season-grid"></div>
+    <button id="okSeason" class="btn-primary full" type="button">Concluir</button>
+  </div>
+</div>
+
+<!-- ===== MODAL: IN-APP DIALOG ===== -->
+<div id="dialogBg" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <h3 id="dialogTitle" style="margin-bottom:8px;font-size:18px">Confirmar</h3>
+    <p id="dialogText" class="muted small" style="margin-bottom:14px;line-height:1.45"></p>
+    <input id="dialogInput" class="hidden" style="margin-bottom:14px" placeholder="">
+    <div class="cols2">
+      <button id="dialogCancel" class="btn-soft" type="button">Cancelar</button>
+      <button id="dialogOk" class="btn-primary" type="button">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: INSTRUÇÕES DE INSTALAÇÃO ===== -->
+<div id="iosInstallBg" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="sheet-handle"></div>
+    <div class="row between mb">
+      <h3 style="margin:0;font-size:18px">Instalar aplicativo</h3>
+      <button id="fecharIosInstall" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <p id="installGuideIntro" class="muted small" style="margin-bottom:8px">Siga os passos abaixo para adicionar o app à sua tela inicial:</p>
+    <div id="installGuideSteps" class="ios-steps"></div>
+    <button id="okIosInstall" class="btn-primary full" type="button">Entendi</button>
   </div>
 </div>
 
 <script>
+/* ===== SUPABASE CONFIG (100% compatível com os dados existentes) ===== */
 const BASE="https://ttfgefdggcnkcahazfgn.supabase.co";
 const APIKEY="sb_publishable_sSV95iogghc2Vsjt9WE5tQ__TzKUdKp";
 const SESSION_KEY="matheus_supabase_session_v1";
+const THEME_KEY="financas_theme_v1";
+const PRIVACY_KEY="financas_privacy_v1";
+const SEASON_KEY="financas_season_pref_v1";
+
 let session=null,user=null,contas=[],renda=0,carregando=false,perfis=[],perfilAtual=null,manageProfiles=false;
+let activeTab="home",accountsFilter="ativas",sortMode="recent",privacyHidden=false,deferredInstallPrompt=null;
+
 const $=id=>document.getElementById(id);
-const moeda=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const moedaRaw=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const moeda=n=>privacyHidden?"R$ •••••":moedaRaw(n);
 const parcela=x=>Number(x.valor)/Number(x.parcelas);
 const restante=x=>parcela(x)*Math.max(0,Number(x.parcelas)-Number(x.paga));
 const safe=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));
 const profileStorageKey=()=>`finance_profile_${user?.id||"anon"}`;
 
+/* ===== 12 TEMAS MENSAIS SAZONAIS ===== */
+const MONTHLY_THEMES=[
+  {m:0,month:"Janeiro",name:"Ano Novo",icon:"🎆",items:["✨","🎆","🥂","🌟"],bg:["#2563eb33","#f59e0b38","#ffffff22"],hero:"linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#b45309 100%)",accent:"#f59e0b"},
+  {m:1,month:"Fevereiro",name:"Carnaval",icon:"🎭",items:["🎭","🎉","🎊","✨"],bg:["#9333ea35","#ec489935","#f59e0b2b"],hero:"linear-gradient(135deg,#2e1065 0%,#7e22ce 55%,#be185d 100%)",accent:"#ec4899"},
+  {m:2,month:"Março",name:"Outono",icon:"🍂",items:["🍂","🍁","🌿","✨"],bg:["#c2410c2e","#d9770633","#05966926"],hero:"linear-gradient(135deg,#1c1917 0%,#9a3412 58%,#b45309 100%)",accent:"#f59e0b"},
+  {m:3,month:"Abril",name:"Páscoa",icon:"🐰",items:["🐰","🥚","🌸","✨"],bg:["#9333ea2e","#f472b633","#facc152b"],hero:"linear-gradient(135deg,#1e1b4b 0%,#6d28d9 55%,#be185d 100%)",accent:"#c084fc"},
+  {m:4,month:"Maio",name:"Mês das Mães",icon:"💐",items:["💐","🌷","💖","✨"],bg:["#db277730","#fb718533","#f472b625"],hero:"linear-gradient(135deg,#3b0764 0%,#9d174d 58%,#e11d48 100%)",accent:"#fb7185"},
+  {m:5,month:"Junho",name:"Festa Junina",icon:"🌽",items:["🔥","🌽","🎏","⭐"],bg:["#ea580c35","#eab30835","#2563eb24"],hero:"linear-gradient(135deg,#1e1b4b 0%,#c2410c 58%,#ca8a04 100%)",accent:"#f59e0b"},
+  {m:6,month:"Julho",name:"Inverno",icon:"❄️",items:["❄️","☕","🧣","✨"],bg:["#0284c733","#38bdf833","#64748b28"],hero:"linear-gradient(135deg,#0f172a 0%,#0c4a6e 56%,#0369a1 100%)",accent:"#38bdf8"},
+  {m:7,month:"Agosto",name:"Mês dos Pais",icon:"👔",items:["👔","⭐","🏆","✨"],bg:["#1d4ed832","#0284c730","#64748b25"],hero:"linear-gradient(135deg,#0f172a 0%,#1e3a8a 58%,#0f766e 100%)",accent:"#38bdf8"},
+  {m:8,month:"Setembro",name:"Independência & Primavera",icon:"🇧🇷",items:["🇧🇷","🌸","💚","💛"],bg:["#16a34a36","#facc1538","#2563eb24"],hero:"linear-gradient(135deg,#052e16 0%,#15803d 56%,#a16207 100%)",accent:"#22c55e"},
+  {m:9,month:"Outubro",name:"Outubro Rosa",icon:"🌸",items:["🌸","🎀","🦋","✨"],bg:["#db277733","#f472b633","#a855f724"],hero:"linear-gradient(135deg,#3b0764 0%,#be185d 56%,#db2777 100%)",accent:"#f472b6"},
+  {m:10,month:"Novembro",name:"Black Friday",icon:"⚡",items:["⚡","🏷️","💎","✨"],bg:["#4f46e533","#f59e0b30","#0f172a28"],hero:"linear-gradient(135deg,#09090b 0%,#312e81 58%,#b45309 100%)",accent:"#f59e0b"},
+  {m:11,month:"Dezembro",name:"Natal",icon:"🎄",items:["🎄","❄️","⭐","🎁","✨"],bg:["#16a34a36","#dc262636","#facc1530"],hero:"linear-gradient(135deg,#052e16 0%,#14532d 46%,#991b1b 100%)",accent:"#10b981"}
+];
+
+let activeSeasonObj=null;
+
+function getSeasonPref(){return localStorage.getItem(SEASON_KEY)||"auto"}
+function resolveSeasonTheme(){
+  const pref=getSeasonPref();
+  if(pref==="off")return null;
+  if(pref==="auto")return MONTHLY_THEMES[new Date().getMonth()];
+  const idx=Number(pref);
+  return MONTHLY_THEMES[idx]||MONTHLY_THEMES[new Date().getMonth()];
+}
+
+function applySeasonalTheme(){
+  const pref=getSeasonPref();
+  const theme=resolveSeasonTheme();
+  activeSeasonObj=theme;
+  const bg=$("seasonBg");
+  const root=document.documentElement;
+  bg.innerHTML="";
+
+  if(!theme){
+    bg.classList.remove("active");
+    root.style.setProperty("--hero-bg","linear-gradient(135deg,#0f172a 0%,#132a4a 58%,#065f46 100%)");
+    root.style.setProperty("--season-accent","#10b981");
+    $("heroSeasonPill").classList.add("hidden");
+    $("loginSeasonPill").classList.add("hidden");
+    $("seasonMenuIcon").textContent="🎨";
+    $("seasonMenuSub").textContent="Desativado (tema padrão)";
+    return;
+  }
+
+  root.style.setProperty("--hero-bg",theme.hero);
+  root.style.setProperty("--season-accent",theme.accent);
+  bg.style.setProperty("--season-a",theme.bg[0]);
+  bg.style.setProperty("--season-b",theme.bg[1]);
+  bg.style.setProperty("--season-c",theme.bg[2]);
+
+  for(let i=0;i<4;i++){
+    const orb=document.createElement("span");
+    orb.className="season-orb";
+    const size=130+Math.random()*220;
+    orb.style.width=orb.style.height=size+"px";
+    orb.style.left=(Math.random()*90-5)+"%";
+    orb.style.top=(Math.random()*90-5)+"%";
+    orb.style.background=i%2?theme.bg[0]:theme.bg[1];
+    orb.style.animationDelay=(-Math.random()*6)+"s";
+    bg.appendChild(orb);
+  }
+
+  const count=window.innerWidth<600?14:22;
+  for(let i=0;i<count;i++){
+    const el=document.createElement("span");
+    el.className="season-item";
+    el.textContent=theme.items[i%theme.items.length];
+    el.style.setProperty("--x",(Math.random()*100)+"%");
+    el.style.setProperty("--size",(16+Math.random()*22)+"px");
+    el.style.setProperty("--opacity",(0.16+Math.random()*0.26).toFixed(2));
+    el.style.setProperty("--dur",(12+Math.random()*14)+"s");
+    el.style.setProperty("--delay",(-Math.random()*18)+"s");
+    el.style.setProperty("--drift",(-80+Math.random()*160)+"px");
+    bg.appendChild(el);
+  }
+  bg.classList.add("active");
+
+  const label=`${theme.icon} ${theme.month}: ${theme.name}`;
+  $("heroSeasonPill").textContent=label;
+  $("heroSeasonPill").classList.remove("hidden");
+  $("loginSeasonPill").textContent=label;
+  $("loginSeasonPill").classList.remove("hidden");
+  $("seasonMenuIcon").textContent=theme.icon;
+  $("seasonMenuSub").textContent=pref==="auto"?`Automático · ${theme.name} (${theme.month})`:`Fixado · ${theme.name} (${theme.month})`;
+}
+
+function renderSeasonPicker(){
+  const pref=getSeasonPref();
+  const autoM=MONTHLY_THEMES[new Date().getMonth()];
+  let html=`
+    <button type="button" class="season-opt${pref==="auto"?" active":""}" data-season="auto">
+      <span>🗓️ Automático<span class="season-opt-sub">Atual: ${autoM.icon} ${autoM.name}</span></span>
+    </button>
+    <button type="button" class="season-opt${pref==="off"?" active":""}" data-season="off">
+      <span>⚪ Sem tema<span class="season-opt-sub">Visual padrão limpo</span></span>
+    </button>
+  `;
+  html+=MONTHLY_THEMES.map(t=>`
+    <button type="button" class="season-opt${pref===String(t.m)?" active":""}" data-season="${t.m}">
+      <span>${t.icon} ${t.month}<span class="season-opt-sub">${t.name}</span></span>
+    </button>
+  `).join("");
+  $("seasonGrid").innerHTML=html;
+}
+
+// Parallax + click spark for seasonal theme
+document.addEventListener("pointermove",e=>{
+  if(!activeSeasonObj)return;
+  const bg=$("seasonBg");
+  bg.style.setProperty("--hx",((e.clientX/window.innerWidth-.5)*12)+"px");
+  bg.style.setProperty("--hy",((e.clientY/window.innerHeight-.5)*12)+"px");
+},{passive:true});
+
+document.addEventListener("pointerdown",e=>{
+  if(!activeSeasonObj||e.target.closest("button,input,select,option,.account-card"))return;
+  for(let i=0;i<4;i++){
+    const s=document.createElement("span");
+    s.className="season-spark";
+    s.textContent=activeSeasonObj.items[(i+Math.floor(Math.random()*activeSeasonObj.items.length))%activeSeasonObj.items.length];
+    s.style.setProperty("--sx",e.clientX+"px");
+    s.style.setProperty("--sy",e.clientY+"px");
+    s.style.setProperty("--dx",(-50+Math.random()*100)+"px");
+    s.style.setProperty("--dy",(-25-Math.random()*80)+"px");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),900);
+  }
+});
+
+/* ===== TOASTS & IN-APP DIALOGS ===== */
+function toast(msg,type=""){
+  const host=$("toastHost");
+  if(!host)return;
+  const el=document.createElement("div");
+  el.className="toast"+(type?" "+type:"");
+  el.textContent=msg;
+  host.appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";el.style.transition="opacity .2s";setTimeout(()=>el.remove(),220)},2800);
+}
+
+function appDialog({title,text,okText="Confirmar",danger=false,promptPlaceholder=null,defaultValue=""}){
+  return new Promise(resolve=>{
+    $("dialogTitle").textContent=title;
+    $("dialogText").textContent=text||"";
+    $("dialogText").classList.toggle("hidden",!text);
+    const inp=$("dialogInput");
+    const isPrompt=promptPlaceholder!==null;
+    inp.classList.toggle("hidden",!isPrompt);
+    inp.placeholder=promptPlaceholder||"";
+    inp.value=defaultValue||"";
+    const okBtn=$("dialogOk");
+    okBtn.textContent=okText;
+    okBtn.className=danger?"btn-danger-solid":"btn-primary";
+    $("dialogBg").classList.remove("hidden");
+    if(isPrompt)setTimeout(()=>{inp.focus();inp.select()},40);
+
+    const cleanup=val=>{
+      $("dialogBg").classList.add("hidden");
+      okBtn.onclick=null;$("dialogCancel").onclick=null;$("dialogBg").onclick=null;inp.onkeydown=null;
+      resolve(val);
+    };
+    okBtn.onclick=()=>cleanup(isPrompt?inp.value.trim():true);
+    $("dialogCancel").onclick=()=>cleanup(isPrompt?null:false);
+    $("dialogBg").onclick=e=>{if(e.target===$("dialogBg"))cleanup(isPrompt?null:false)};
+    inp.onkeydown=e=>{if(e.key==="Enter")okBtn.click()};
+  });
+}
+
+/* ===== THEME & PRIVACY ===== */
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme",theme);
+  localStorage.setItem(THEME_KEY,theme);
+  const isDark=theme==="dark";
+  $("metaThemeColor").setAttribute("content",isDark?"#0b1120":"#0f172a");
+  if($("themeBtnTop"))$("themeBtnTop").textContent=isDark?"☀️":"🌙";
+  if($("temaMenuIcon"))$("temaMenuIcon").textContent=isDark?"☀️":"🌙";
+  if($("temaMenuSub"))$("temaMenuSub").textContent=isDark?"Modo escuro ativado":"Modo claro ativado";
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";
+  applyTheme(cur==="dark"?"light":"dark");
+}
+(function initTheme(){
+  const saved=localStorage.getItem(THEME_KEY);
+  const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved||(prefersDark?"dark":"light"));
+})();
+
+privacyHidden=localStorage.getItem(PRIVACY_KEY)==="1";
+function updatePrivacyUI(){
+  $("togglePrivacy").textContent=privacyHidden?"🙈":"👁️";
+  updateIncomeDisplay();
+  render();
+}
+
+/* ===== PWA INSTALL & SERVICE WORKER ===== */
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+
+function updateInstallUI(){
+  const installed=isStandalone();
+  const canShow=!installed&&(!!deferredInstallPrompt||isIOS());
+  $("installBanner").classList.toggle("hidden",!canShow);
+  $("loginInstallBtn").classList.toggle("hidden",!canShow);
+  if(installed)$("instalarAppSub").textContent="Aplicativo já instalado neste aparelho ✓";
+  else if(deferredInstallPrompt)$("instalarAppSub").textContent="Pronto para instalar com 1 toque";
+  else if(isIOS())$("instalarAppSub").textContent="Ver passo a passo para iPhone / iPad";
+  else $("instalarAppSub").textContent="Adicionar à tela inicial pelo menu do navegador";
+}
+
+function openInstallGuide(){
+  const steps=$("installGuideSteps");
+  if(isIOS()){
+    $("installGuideIntro").textContent="No Safari do iPhone ou iPad, siga estes 3 passos:";
+    steps.innerHTML=`
+      <div class="ios-step"><span class="ios-num">1</span><span>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima) na barra inferior.</span></div>
+      <div class="ios-step"><span class="ios-num">2</span><span>Role para baixo e toque em <b>Adicionar à Tela de Início</b>.</span></div>
+      <div class="ios-step"><span class="ios-num">3</span><span>Toque em <b>Adicionar</b> no canto superior direito. Pronto!</span></div>
+    `;
+  }else{
+    $("installGuideIntro").textContent="Para instalar como aplicativo neste navegador:";
+    steps.innerHTML=`
+      <div class="ios-step"><span class="ios-num">1</span><span>Abra o menu do navegador (<b>⋮</b> no canto superior direito).</span></div>
+      <div class="ios-step"><span class="ios-num">2</span><span>Toque em <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</span></div>
+      <div class="ios-step"><span class="ios-num">3</span><span>Confirme a instalação e abra o ícone <b>Finanças</b> direto da tela inicial.</span></div>
+    `;
+  }
+  $("iosInstallBg").classList.remove("hidden");
+}
+
+async function triggerInstall(){
+  if(isStandalone()){toast("O aplicativo já está instalado!","ok");return;}
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const res=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    updateInstallUI();
+    if(res?.outcome==="accepted")toast("Aplicativo instalado com sucesso!","ok");
+  }else openInstallGuide();
+}
+
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;updateInstallUI()});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;updateInstallUI();toast("App instalado na tela inicial!","ok")});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
+
+/* ===== NETWORK & AUTH ===== */
 function setMsg(text,type="info"){const el=$("msg");el.textContent=text;el.className="notice "+type}
-function setSync(text){const el=$("sync");if(el)el.textContent=text}
+function setSync(text,isOffline=false){const el=$("sync");if(!el)return;el.textContent=text;el.classList.toggle("offline",isOffline)}
+window.addEventListener("online",()=>{setSync("☁️ Online",false);if(session&&perfilAtual)loadCloud().catch(()=>{})});
+window.addEventListener("offline",()=>setSync("⚡ Offline",true));
+
 async function fetchTimeout(url,opts={},ms=20000){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
   try{return await fetch(url,{...opts,signal:c.signal})}finally{clearTimeout(t)}
@@ -290,9 +1269,12 @@ async function fetchTimeout(url,opts={},ms=20000){
 function saveSession(s){session=s;if(s)localStorage.setItem(SESSION_KEY,JSON.stringify(s));else localStorage.removeItem(SESSION_KEY)}
 function loadSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{return null}}
 function expiredSoon(){return !!session?.expires_at&&Date.now()/1000>Number(session.expires_at)-60}
+
 async function refreshSession(){
   if(!session?.refresh_token)throw new Error("Sessão expirada. Entre novamente.");
-  const r=await fetchTimeout(BASE+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:APIKEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:session.refresh_token})});
+  const r=await fetchTimeout(BASE+"/auth/v1/token?grant_type=refresh_token",{
+    method:"POST",headers:{apikey:APIKEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:session.refresh_token})
+  });
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.msg||j.message||j.error_description||"Não foi possível renovar a sessão.");
   saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+Number(j.expires_in||3600),user:j.user});
@@ -311,6 +1293,7 @@ async function apiJSON(path,opts={}){
   if(!r.ok)throw new Error(j?.message||j?.hint||j?.details||String(j||("Erro "+r.status)));
   return j;
 }
+
 async function authAction(kind){
   const email=$("email").value.trim(),password=$("senha").value;
   if(!email||password.length<6)return setMsg("Use um e-mail válido e uma senha com pelo menos 6 caracteres.","err");
@@ -328,13 +1311,14 @@ async function authAction(kind){
       saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+Number(j.expires_in||3600),user:j.user});
       user=j.user;await enterApp();
     }else if(kind==="signup"){
-      setMsg("Conta criada. Confira seu e-mail para confirmar o cadastro. Depois volte aqui e toque em Entrar.","ok");
+      setMsg("Conta criada! Confira seu e-mail para confirmar o cadastro e depois toque em Entrar.","ok");
     }
   }catch(e){
     setMsg(e.name==="AbortError"?"A conexão demorou demais. Verifique a internet e tente novamente.":e.message,"err");
   }finally{btn.disabled=false;btn.textContent=old}
 }
 
+/* ===== PROFILES ===== */
 function localData(){
   try{
     const raw=localStorage.getItem("matheus_fin_v4")||localStorage.getItem("matheus_fin_v3");
@@ -346,18 +1330,13 @@ function localData(){
 
 async function criarPerfil(nome){
   const data=await apiJSON("/rest/v1/finance_profiles",{
-    method:"POST",
-    headers:{"Content-Type":"application/json",Prefer:"return=representation"},
-    body:JSON.stringify({user_id:user.id,nome})
+    method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({user_id:user.id,nome})
   });
   return data?.[0];
 }
 async function ensureProfiles(){
   perfis=await apiJSON("/rest/v1/finance_profiles?select=*&order=created_at.asc");
-  if(!perfis.length){
-    const p=await criarPerfil("Meu planejamento");
-    perfis=[p];
-  }
+  if(!perfis.length){const p=await criarPerfil("Meu planejamento");perfis=[p]}
   let saved=Number(localStorage.getItem(profileStorageKey())||0);
   perfilAtual=perfis.find(p=>p.id===saved)||perfis[0];
   localStorage.setItem(profileStorageKey(),perfilAtual.id);
@@ -365,46 +1344,36 @@ async function ensureProfiles(){
   const semPerfil=await apiJSON("/rest/v1/finance_accounts?select=id&profile_id=is.null&limit=1");
   if(semPerfil?.length){
     await apiJSON("/rest/v1/finance_accounts?profile_id=is.null",{
-      method:"PATCH",
-      headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-      body:JSON.stringify({profile_id:perfilAtual.id})
+      method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({profile_id:perfilAtual.id})
     });
     const antigo=await apiJSON("/rest/v1/finance_settings?select=renda_mensal&limit=1");
     const jaNovo=await apiJSON(`/rest/v1/finance_profile_settings?select=profile_id&profile_id=eq.${perfilAtual.id}&limit=1`);
-    if(!jaNovo?.length&&antigo?.[0]){
-      await saveIncomeValue(Number(antigo[0].renda_mensal||0));
-    }
+    if(!jaNovo?.length&&antigo?.[0])await saveIncomeValue(Number(antigo[0].renda_mensal||0));
   }
   renderProfiles();
 }
+
 const AVATAR_EMOJIS=["🙂","😎","🤓","🦊","🐼","🐯","🦁","🐸","🐵","🐧","🚀","⭐"];
 const AVATAR_GRADIENTS=[
-  "linear-gradient(135deg,#2563eb,#60a5fa)",
-  "linear-gradient(135deg,#7c3aed,#c084fc)",
-  "linear-gradient(135deg,#059669,#34d399)",
-  "linear-gradient(135deg,#dc2626,#fb7185)",
-  "linear-gradient(135deg,#d97706,#fbbf24)",
-  "linear-gradient(135deg,#0891b2,#22d3ee)",
-  "linear-gradient(135deg,#be185d,#f472b6)",
-  "linear-gradient(135deg,#4338ca,#818cf8)"
+  "linear-gradient(135deg,#2563eb,#60a5fa)","linear-gradient(135deg,#7c3aed,#c084fc)",
+  "linear-gradient(135deg,#059669,#34d399)","linear-gradient(135deg,#dc2626,#fb7185)",
+  "linear-gradient(135deg,#d97706,#fbbf24)","linear-gradient(135deg,#0891b2,#22d3ee)",
+  "linear-gradient(135deg,#be185d,#f472b6)","linear-gradient(135deg,#4338ca,#818cf8)"
 ];
 function avatarFor(profile){
   const n=Math.abs(Number(profile?.id)||0);
   return {emoji:AVATAR_EMOJIS[n%AVATAR_EMOJIS.length],bg:AVATAR_GRADIENTS[n%AVATAR_GRADIENTS.length],photo:profile?.avatar_data||null};
 }
-function avatarMarkup(profile,cls=""){
-  const av=avatarFor(profile);
-  if(av.photo)return `<img src="${av.photo}" alt="Foto do perfil ${safe(profile.nome)}">`;
-  return av.emoji;
-}
 function renderProfiles(){
   if(!perfilAtual&&perfis.length)perfilAtual=perfis[0];
   if(perfilAtual){
     const av=avatarFor(perfilAtual);
-    $("perfilHeader").textContent="Perfil: "+perfilAtual.nome;
+    const avHtml=av.photo?`<img src="${av.photo}" alt="Foto de ${safe(perfilAtual.nome)}">`:av.emoji;
     $("perfilNomeDashboard").textContent=perfilAtual.nome;
-    $("miniAvatar").innerHTML=av.photo?`<img src="${av.photo}" alt="Foto do perfil ${safe(perfilAtual.nome)}">`:av.emoji;
-    $("miniAvatar").style.background=av.bg;
+    $("miniAvatar").innerHTML=avHtml;$("miniAvatar").style.background=av.bg;
+    $("perfilTabNome").textContent=perfilAtual.nome;
+    $("perfilTabEmail").textContent=user?.email||"";
+    $("perfilTabAvatar").innerHTML=avHtml;$("perfilTabAvatar").style.background=av.bg;
   }
   const grid=$("profileGrid");
   if(!grid)return;
@@ -412,23 +1381,20 @@ function renderProfiles(){
     const av=avatarFor(p);
     const manage=manageProfiles?`
       <div class="profile-manage-overlay">
-        <button type="button" class="photo" data-action="photo" data-id="${p.id}" aria-label="${av.photo?"Trocar":"Adicionar"} foto de ${safe(p.nome)}" title="${av.photo?"Trocar":"Adicionar"} foto">📷</button>
-        <button type="button" data-action="rename" data-id="${p.id}" aria-label="Renomear ${safe(p.nome)}" title="Renomear perfil">✎</button>
-        <button type="button" class="danger" data-action="delete" data-id="${p.id}" aria-label="Excluir ${safe(p.nome)}" title="Excluir perfil"${perfis.length<=1?" disabled":""}>🗑</button>
+        <button type="button" class="photo" data-action="photo" data-id="${p.id}" title="Trocar foto">📷</button>
+        <button type="button" data-action="rename" data-id="${p.id}" title="Renomear">✎</button>
+        <button type="button" class="danger" data-action="delete" data-id="${p.id}" title="Excluir"${perfis.length<=1?" disabled":""}>🗑</button>
       </div>`:"";
-    return `<button type="button" class="profile-tile" data-action="select" data-id="${p.id}" aria-label="Abrir perfil ${safe(p.nome)}">
+    return `<button type="button" class="profile-tile" data-action="select" data-id="${p.id}">
       <span class="profile-avatar" style="background:${av.bg}">${av.photo?`<img src="${av.photo}" alt="">`:av.emoji}${manage}</span>
       <span class="profile-label">${safe(p.nome)}</span>
     </button>`;
   }).join("");
-  const addCard=`<button type="button" class="profile-tile" data-action="add" aria-label="Adicionar novo perfil">
-    <span class="profile-avatar add-avatar">＋</span>
-    <span class="profile-label">Adicionar perfil</span>
-  </button>`;
-  grid.innerHTML=profileCards+addCard;
+  grid.innerHTML=profileCards+`<button type="button" class="profile-tile" data-action="add"><span class="profile-avatar add-avatar">＋</span><span class="profile-label">Adicionar perfil</span></button>`;
   $("gerenciarPerfis").textContent=manageProfiles?"Concluir":"Gerenciar perfis";
   $("gerenciarPerfis").classList.toggle("done",manageProfiles);
 }
+
 function showProfileChooser(){
   $("loginView").classList.add("hidden");
   $("appView").classList.add("hidden");
@@ -436,6 +1402,8 @@ function showProfileChooser(){
   manageProfiles=false;
   renderProfiles();
 }
+
+/* ===== ECONOMY QUOTES ===== */
 const SAVING_QUOTES=[
   "Cada real que você deixa de gastar por impulso pode trabalhar a favor dos seus planos.",
   "Economizar não é deixar de viver; é escolher melhor para onde o seu dinheiro vai.",
@@ -455,50 +1423,235 @@ const SAVING_TIPS=[
   "Dica: tente manter uma parte da renda livre para imprevistos.",
   "Dica: revise suas contas recorrentes e elimine o que você quase não usa."
 ];
-function randomSavingContent(){
-  return {
-    quote:SAVING_QUOTES[Math.floor(Math.random()*SAVING_QUOTES.length)],
-    tip:SAVING_TIPS[Math.floor(Math.random()*SAVING_TIPS.length)]
-  };
-}
 function updateEconomyCard(){
-  const c=randomSavingContent();
-  if($("profileSavingQuote"))$("profileSavingQuote").textContent=c.quote;
-  if($("profileSavingTip"))$("profileSavingTip").textContent=c.tip;
+  $("profileSavingQuote").textContent=SAVING_QUOTES[Math.floor(Math.random()*SAVING_QUOTES.length)];
+  $("profileSavingTip").textContent=SAVING_TIPS[Math.floor(Math.random()*SAVING_TIPS.length)];
 }
-function showSavingMessage(){
-  const c=randomSavingContent();
-  $("savingQuote").textContent=c.quote;
-  $("savingTip").textContent=c.tip;
-  $("savingDialog").classList.remove("hidden");
+
+/* ===== NAVIGATION TABS ===== */
+function setTab(tab){
+  activeTab=tab;
+  $("tabHome").classList.toggle("hidden",tab!=="home");
+  $("tabContas").classList.toggle("hidden",tab!=="contas");
+  $("tabPerfil").classList.toggle("hidden",tab!=="perfil");
+  document.querySelectorAll(".nav-tab").forEach(btn=>btn.classList.toggle("active",btn.dataset.tab===tab));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function setAccountsFilter(filter){
+  accountsFilter=filter;
+  $("segAtivas").classList.toggle("active",filter==="ativas");
+  $("segQuitadas").classList.toggle("active",filter==="quitadas");
+  $("segAtivas").setAttribute("aria-selected",filter==="ativas");
+  $("segQuitadas").setAttribute("aria-selected",filter==="quitadas");
+  $("sortBar").classList.toggle("hidden",filter!=="ativas");
+  $("listaAtivas").classList.toggle("hidden",filter!=="ativas");
+  $("listaQuitadas").classList.toggle("hidden",filter!=="quitadas");
+}
+
+/* ===== ANALYTICS: PROGRESS RING & 6-MONTH FORECAST ===== */
+function etaMonthLabel(remInstallments){
+  if(remInstallments<=0)return "Quitada";
+  const d=new Date();
+  d.setMonth(d.getMonth()+Math.max(0,remInstallments-1));
+  return d.toLocaleDateString("pt-BR",{month:"short",year:"numeric"}).replace(".","");
+}
+
+function renderAnalytics(at,q){
+  const totalVal=at.reduce((s,x)=>s+Number(x.valor),0);
+  const totalRest=at.reduce((s,x)=>s+restante(x),0);
+  const totalPaid=Math.max(0,totalVal-totalRest);
+  const pct=totalVal>0?Math.round((totalPaid/totalVal)*100):100;
+  const circ=251.33;
+  $("ringFg").style.strokeDashoffset=circ-(circ*Math.min(100,pct)/100);
+  $("ringPct").textContent=(totalVal>0?pct:0)+"%";
+  $("totalPagoAtivas").textContent=moeda(totalPaid);
+  $("totalFaltaAtivas").textContent=moeda(totalRest);
+  $("totalQuitadasCount").textContent=`${q.length} conta(s)`;
+
+  // 6-month forecast
+  const now=new Date();
+  const months=[];
+  for(let i=0;i<6;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    const lbl=d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
+    const sum=at.reduce((acc,x)=>{
+      const rem=Math.max(0,x.parcelas-x.paga);
+      return acc+(rem>i?parcela(x):0);
+    },0);
+    months.push({lbl,sum});
+  }
+  const maxVal=Math.max(...months.map(m=>m.sum),1);
+  const shortMoney=v=>privacyHidden?"•••":(v>=1000?`R$${(v/1000).toFixed(1)}k`:`R$${Math.round(v)}`);
+  $("forecastBars").innerHTML=months.map(m=>{
+    const h=m.sum>0?Math.max(10,Math.round((m.sum/maxVal)*100)):0;
+    return `<div class="f-col">
+      <div class="f-val">${m.sum>0?shortMoney(m.sum):"R$0"}</div>
+      <div class="f-bar-wrap"><div class="f-bar${m.sum===0?" zero":""}" style="height:${h}%"></div></div>
+      <div class="f-lbl">${m.lbl}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ===== DATA & RENDER ===== */
 function updateFinancialHealth(monthly){
-  const value=$("healthValue"),note=$("healthNote"),badge=$("healthBadge");
-  if(!value||!note||!badge)return;
+  const value=$("healthValue"),note=$("healthNote"),badge=$("healthBadge"),bar=$("healthBar");
   badge.className="health-badge";
   if(!(renda>0)){
-    value.textContent="—";
-    note.textContent="Informe sua renda mensal para acompanhar este indicador.";
-    badge.textContent="Sem renda cadastrada";
-    badge.classList.add("health-neutral");
-    return;
+    value.textContent="—";bar.style.width="0%";
+    note.textContent="Informe sua renda mensal para acompanhar o comprometimento.";
+    badge.textContent="Sem renda";badge.classList.add("health-neutral");return;
   }
   const pct=(monthly/renda)*100;
   value.textContent=pct.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+  bar.style.width=Math.min(100,Math.max(2,pct))+"%";
   if(pct<=30){
-    note.textContent="Suas parcelas ocupam uma parte controlada da renda. Ainda assim, avalie novas compras com cuidado.";
-    badge.textContent="Faixa confortável";
-    badge.classList.add("health-good");
+    bar.style.background="linear-gradient(90deg,#10b981,#34d399)";
+    note.textContent="Suas parcelas ocupam uma parte controlada da renda. Excelente equilíbrio!";
+    badge.textContent="Confortável";badge.classList.add("health-good");
   }else if(pct<=50){
-    note.textContent="Uma parte importante da renda já está comprometida. Evite novas parcelas sem revisar o orçamento.";
-    badge.textContent="Atenção";
-    badge.classList.add("health-mid");
+    bar.style.background="linear-gradient(90deg,#f59e0b,#fbbf24)";
+    note.textContent="Uma parte importante da renda já está comprometida. Evite novas parcelas.";
+    badge.textContent="Atenção";badge.classList.add("health-mid");
   }else{
-    note.textContent="Mais da metade da renda está comprometida com parcelas. Priorize reduzir dívidas antes de assumir novas.";
-    badge.textContent="Comprometimento alto";
-    badge.classList.add("health-high");
+    bar.style.background="linear-gradient(90deg,#ef4444,#f87171)";
+    note.textContent="Mais da metade da renda está comprometida. Priorize quitar dívidas atuais.";
+    badge.textContent="Alto";badge.classList.add("health-high");
   }
 }
+
+function updateIncomeDisplay(){
+  $("rendaDisplay").textContent=renda>0?moeda(renda):"Definir renda";
+  $("rendaMenuSub").textContent=renda>0?moeda(renda):"Toque para definir";
+}
+
+function accountCardHTML(x,isQuitada){
+  const pct=Math.min(100,(x.paga/x.parcelas)*100);
+  if(isQuitada){
+    return `<div class="account-card" role="button" tabindex="0" onclick="editar(${x.id})">
+      <div class="acc-head">
+        <div>
+          <div class="acc-title">${safe(x.produto)}</div>
+          <div class="acc-sub">${moeda(x.valor)} · ${x.parcelas}x concluídas</div>
+        </div>
+        <span class="acc-pill done">✓ Quitada</span>
+      </div>
+    </div>`;
+  }
+  const rem=x.parcelas-x.paga;
+  return `<div class="account-card" role="button" tabindex="0" onclick="editar(${x.id})">
+    <div class="acc-head">
+      <div>
+        <div class="acc-title">${safe(x.produto)}</div>
+        <div class="acc-sub">${x.paga} de ${x.parcelas} pagas · faltam ${rem}</div>
+        <div class="acc-eta">📅 Termina em ${etaMonthLabel(rem)}</div>
+      </div>
+      <span class="acc-pill">${Math.round(pct)}%</span>
+    </div>
+    <div class="acc-grid">
+      <div><div class="label">Parcela</div><div class="acc-val">${moeda(parcela(x))}</div></div>
+      <div><div class="label">Restante</div><div class="acc-val" style="color:var(--red)">${moeda(restante(x))}</div></div>
+      <div><div class="label">Total</div><div class="acc-val">${moeda(x.valor)}</div></div>
+    </div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <button class="pay-btn" type="button" onclick="event.stopPropagation();pagar(${x.id})">✓ Marcar 1 parcela paga</button>
+  </div>`;
+}
+
+function sortAccounts(list){
+  const copy=[...list];
+  if(sortMode==="parcela")copy.sort((a,b)=>parcela(b)-parcela(a));
+  else if(sortMode==="ending")copy.sort((a,b)=>(a.parcelas-a.paga)-(b.parcelas-b.paga));
+  else if(sortMode==="restante")copy.sort((a,b)=>restante(b)-restante(a));
+  return copy;
+}
+
+function render(){
+  const query=($("buscaConta")?.value||"").trim().toLowerCase();
+  const at=contas.filter(x=>x.paga<x.parcelas);
+  const q=contas.filter(x=>x.paga>=x.parcelas);
+  const mensal=at.reduce((s,x)=>s+parcela(x),0);
+  const dev=at.reduce((s,x)=>s+restante(x),0);
+
+  $("mensal").textContent=moeda(mensal);
+  $("devedor").textContent=moeda(dev);
+  $("ativas").textContent=at.length;
+  $("countAtivas").textContent=at.length;
+  $("countQuitadas").textContent=q.length;
+
+  const sobraEl=$("sobra");
+  if(renda>0){
+    const diff=renda-mensal;
+    sobraEl.textContent=moeda(diff);
+    sobraEl.classList.toggle("negative",diff<0&&!privacyHidden);
+  }else{
+    sobraEl.textContent="—";
+    sobraEl.classList.remove("negative");
+  }
+  updateFinancialHealth(mensal);
+  renderAnalytics(at,q);
+
+  $("homePreviewList").innerHTML=at.length
+    ? at.slice(0,3).map(x=>accountCardHTML(x,false)).join("")
+    : `<div class="card empty-state"><div class="empty-icon">🎉</div><b>Tudo em dia!</b><div class="small" style="margin-top:4px">Nenhuma conta ativa neste perfil. Toque em <b>+</b> para adicionar.</div></div>`;
+
+  const atFiltered=sortAccounts(query?at.filter(x=>x.produto.toLowerCase().includes(query)):at);
+  const qFiltered=query?q.filter(x=>x.produto.toLowerCase().includes(query)):q;
+
+  $("listaAtivas").innerHTML=atFiltered.length
+    ? atFiltered.map(x=>accountCardHTML(x,false)).join("")
+    : `<div class="card empty-state"><div class="empty-icon">📭</div><b>${query?"Nenhum resultado":"Nenhuma conta ativa"}</b><div class="small" style="margin-top:4px">${query?"Tente outro termo de busca.":"Toque no botão + abaixo para cadastrar."}</div></div>`;
+
+  $("listaQuitadas").innerHTML=qFiltered.length
+    ? qFiltered.map(x=>accountCardHTML(x,true)).join("")
+    : `<div class="card empty-state"><div class="empty-icon">✅</div><b>${query?"Nenhum resultado":"Nenhuma conta quitada ainda"}</b></div>`;
+}
+
+/* ===== EXPORT SUMMARY & CSV ===== */
+async function exportTextSummary(){
+  const at=contas.filter(x=>x.paga<x.parcelas);
+  const mensal=at.reduce((s,x)=>s+parcela(x),0);
+  const dev=at.reduce((s,x)=>s+restante(x),0);
+  const lines=[
+    `💰 *Resumo Financeiro — ${perfilAtual?.nome||"Perfil"}*`,
+    `📅 ${new Date().toLocaleDateString("pt-BR")}`,
+    "",
+    `💵 Renda mensal: ${renda>0?moedaRaw(renda):"Não informada"}`,
+    `📌 A pagar no mês: ${moedaRaw(mensal)}`,
+    `✅ Saldo livre: ${renda>0?moedaRaw(renda-mensal):"—"}`,
+    `📉 Saldo devedor total: ${moedaRaw(dev)}`,
+    "",
+    `📋 *Contas ativas (${at.length}):*`,
+    ...(at.length?at.map(x=>`• ${x.produto}: ${moedaRaw(parcela(x))}/mês (${x.paga}/${x.parcelas} pagas)`):["• Nenhuma conta ativa"])
+  ];
+  const txt=lines.join("\n");
+  try{
+    await navigator.clipboard.writeText(txt);
+    toast("Resumo copiado! Cole no WhatsApp ou notas.","ok");
+  }catch{
+    toast("Não foi possível copiar automaticamente.","err");
+  }
+}
+
+function exportCsv(){
+  const header="Conta,Valor Total,Parcelas,Pagas,Restantes,Valor Parcela,Saldo Restante,Status";
+  const rows=contas.map(x=>{
+    const rem=Math.max(0,x.parcelas-x.paga);
+    const st=rem===0?"Quitada":"Ativa";
+    const esc=v=>`"${String(v).replace(/"/g,'""')}"`;
+    return [esc(x.produto),x.valor.toFixed(2),x.parcelas,x.paga,rem,parcela(x).toFixed(2),restante(x).toFixed(2),st].join(",");
+  });
+  const blob=new Blob(["\uFEFF"+[header,...rows].join("\n")],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=`financas-${(perfilAtual?.nome||"perfil").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.csv`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("Planilha CSV baixada!","ok");
+}
+
+/* ===== CLOUD SYNC & CRUD ===== */
 async function selectProfile(id){
   const found=perfis.find(p=>p.id===Number(id));
   if(!found)return;
@@ -507,11 +1660,15 @@ async function selectProfile(id){
   renderProfiles();
   $("profileChooserView").classList.add("hidden");
   $("appView").classList.remove("hidden");
+  setTab("home");
   await loadCloud();
   updateEconomyCard();
+  updateInstallUI();
 }
+
 async function loadCloud(){
   if(!session||!perfilAtual||carregando)return;
+  if(!navigator.onLine){setSync("⚡ Offline",true);return;}
   carregando=true;setSync("☁️ Sincronizando...");
   try{
     const [a,s]=await Promise.all([
@@ -525,127 +1682,148 @@ async function loadCloud(){
     const local=localData();
     if(contas.length===0&&local?.length){
       $("importBox").classList.remove("hidden");
-      $("importText").textContent=`Este aparelho tem ${local.length} conta(s) antigas. Elas serão importadas somente para o perfil "${perfilAtual.nome}".`;
+      $("importText").textContent=`Este aparelho tem ${local.length} conta(s) antigas. Elas serão importadas somente para "${perfilAtual.nome}".`;
     }else $("importBox").classList.add("hidden");
     setSync("☁️ Sincronizado");
+  }catch(e){
+    setSync("⚠️ Erro",true);throw e;
   }finally{carregando=false}
 }
+
 async function saveIncomeValue(value){
   await apiJSON("/rest/v1/finance_profile_settings?on_conflict=profile_id",{
-    method:"POST",
-    headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},
+    method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},
     body:JSON.stringify({profile_id:perfilAtual.id,user_id:user.id,renda_mensal:value})
   });
 }
+
 async function importarLocal(){
   const local=localData();if(!local?.length)return;
-  if(!confirm(`Importar ${local.length} conta(s) para o perfil "${perfilAtual.nome}"?`))return;
+  const ok=await appDialog({title:"Importar contas antigas",text:`Deseja importar ${local.length} conta(s) para o perfil "${perfilAtual.nome}"?`,okText:"Importar"});
+  if(!ok)return;
   setSync("☁️ Importando...");
   await apiJSON("/rest/v1/finance_accounts",{
-    method:"POST",
-    headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
+    method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
     body:JSON.stringify(local.map(x=>({...x,user_id:user.id,profile_id:perfilAtual.id})))
   });
   const localIncome=Number(localStorage.getItem("matheus_income")||0);
   if(localIncome>0)await saveIncomeValue(localIncome);
   $("importBox").classList.add("hidden");
   await loadCloud();
+  toast("Contas importadas com sucesso!","ok");
 }
 
-function updateIncomeDisplay(){
-  const el=$("rendaDisplay");
-  if(!el)return;
-  el.textContent=renda>0?moeda(renda):"Não informada";
-}
-
-function render(){
-  const at=contas.filter(x=>x.paga<x.parcelas),q=contas.filter(x=>x.paga>=x.parcelas);
-  const mensal=at.reduce((s,x)=>s+parcela(x),0),dev=at.reduce((s,x)=>s+restante(x),0);
-  $("mensal").textContent=moeda(mensal);$("devedor").textContent=moeda(dev);$("ativas").textContent=at.length;
-  $("sobra").textContent=renda>0?moeda(renda-mensal):"—";
-  updateFinancialHealth(mensal);
-  $("listaAtivas").innerHTML=at.length?at.map(x=>{
-    const pct=Math.min(100,(x.paga/x.parcelas)*100);
-    return `<div class="account editable" role="button" tabindex="0" aria-label="Editar conta ${safe(x.produto)}" onclick="editar(${x.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editar(${x.id})}">
-      <div class="row between"><div><b>${safe(x.produto)}</b><div class="muted small">${x.paga}/${x.parcelas} pagas · faltam ${x.parcelas-x.paga}</div></div><span class="muted tiny">Toque para editar</span></div>
-      <div class="account-grid"><div><span class="label">PARCELA</span><br><b>${moeda(parcela(x))}</b></div><div><span class="label">RESTANTE</span><br><b style="color:#dc2626">${moeda(restante(x))}</b></div><div><span class="label">TOTAL</span><br><b>${moeda(x.valor)}</b></div></div>
-      <div class="progress"><div style="width:${pct}%"></div></div>
-      <button class="pay" onclick="event.stopPropagation();pagar(${x.id})">✓ Marcar 1 parcela como paga</button>
-    </div>`;
-  }).join(""):'<div class="card muted">Nenhuma conta ativa neste perfil.</div>';
-  $("listaQuitadas").innerHTML=q.length?q.map(x=>`<div class="account editable row between" role="button" tabindex="0" aria-label="Editar conta ${safe(x.produto)}" onclick="editar(${x.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();editar(${x.id})}"><div><b>${safe(x.produto)}</b><div class="muted small">${moeda(x.valor)} · quitada</div></div><span class="muted tiny">Toque para editar</span></div>`).join(""):'<div class="card muted">Nenhuma conta quitada neste perfil.</div>';
-}
 async function pagar(id){
   const x=contas.find(c=>c.id===id);if(!x)return;
-  if(!confirm(`Confirmar pagamento de uma parcela de "${x.produto}"?`))return;
-  setSync("☁️ Salvando...");
-  await apiJSON(`/rest/v1/finance_accounts?id=eq.${id}&profile_id=eq.${perfilAtual.id}`,{
-    method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({paga:x.paga+1})
+  const ok=await appDialog({
+    title:"Confirmar pagamento",
+    text:`Marcar a parcela ${x.paga+1}/${x.parcelas} (${moedaRaw(parcela(x))}) de "${x.produto}" como paga?`,
+    okText:"Marcar paga"
   });
-  await loadCloud();
+  if(!ok)return;
+  try{
+    setSync("☁️ Salvando...");
+    await apiJSON(`/rest/v1/finance_accounts?id=eq.${id}&profile_id=eq.${perfilAtual.id}`,{
+      method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({paga:x.paga+1})
+    });
+    await loadCloud();
+    toast(x.paga+1>=x.parcelas?`🎉 "${x.produto}" quitada!`:"Parcela marcada como paga!","ok");
+  }catch(e){toast("Erro ao salvar: "+e.message,"err")}
 }
 window.pagar=pagar;
 
-function abrirModal(){$("modalBg").classList.remove("hidden")}
+/* ===== ACCOUNT MODAL ===== */
+function updateInstallmentPreview(){
+  const v=Number($("valor").value)||0;
+  const p=Math.max(1,Number($("parcelas").value)||1);
+  if(v>0){
+    $("parcelaPreviewVal").textContent=moedaRaw(v/p)+` (${p}x)`;
+    $("parcelaPreview").classList.remove("hidden");
+  }else $("parcelaPreview").classList.add("hidden");
+}
+$("valor").addEventListener("input",updateInstallmentPreview);
+$("parcelas").addEventListener("input",updateInstallmentPreview);
+
+function abrirModal(){$("modalBg").classList.remove("hidden");updateInstallmentPreview()}
 function fecharModal(){$("modalBg").classList.add("hidden")}
+
 $("nova").onclick=()=>{
   $("idEdit").value="";$("nome").value="";$("valor").value="";$("parcelas").value=1;$("pagas").value=0;
-  $("tituloModal").textContent="Nova conta — "+perfilAtual.nome;$("excluir").classList.add("hidden");abrirModal();
+  $("tituloModal").textContent="Nova conta";
+  $("excluir").classList.add("hidden");
+  $("quitarTudo").classList.add("hidden");
+  abrirModal();
+  setTimeout(()=>$("nome").focus(),60);
 };
 window.editar=id=>{
   const x=contas.find(c=>c.id===id);if(!x)return;
   $("idEdit").value=x.id;$("nome").value=x.produto;$("valor").value=x.valor;$("parcelas").value=x.parcelas;$("pagas").value=x.paga;
-  $("tituloModal").textContent="Editar conta — "+perfilAtual.nome;$("excluir").classList.remove("hidden");abrirModal();
+  $("tituloModal").textContent="Editar conta";
+  $("excluir").classList.remove("hidden");
+  $("quitarTudo").classList.toggle("hidden",x.paga>=x.parcelas);
+  abrirModal();
 };
 $("fechar").onclick=fecharModal;
 $("modalBg").onclick=e=>{if(e.target===$("modalBg"))fecharModal()};
-document.addEventListener("keydown",e=>{
-  if(e.key!=="Escape")return;
-  if(!$("modalBg").classList.contains("hidden"))fecharModal();
-  if(!$("rendaModalBg").classList.contains("hidden"))fecharRendaModal();
-});
+
 $("salvar").onclick=async()=>{
   const produto=$("nome").value.trim(),valor=Number($("valor").value),parcelas=Math.max(1,Number($("parcelas").value)||1),paga=Math.max(0,Math.min(parcelas,Number($("pagas").value)||0));
-  if(!produto||valor<=0)return alert("Preencha nome e valor corretamente.");
-  setSync("☁️ Salvando...");
-  const id=$("idEdit").value;
-  if(id){
+  if(!produto||valor<=0)return toast("Preencha descrição e valor corretamente.","err");
+  try{
+    setSync("☁️ Salvando...");
+    const id=$("idEdit").value;
+    if(id){
+      await apiJSON(`/rest/v1/finance_accounts?id=eq.${id}&profile_id=eq.${perfilAtual.id}`,{
+        method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({produto,valor,parcelas,paga})
+      });
+    }else{
+      await apiJSON("/rest/v1/finance_accounts",{
+        method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
+        body:JSON.stringify({user_id:user.id,profile_id:perfilAtual.id,produto,valor,parcelas,paga})
+      });
+    }
+    fecharModal();await loadCloud();
+    toast(id?"Conta atualizada!":"Conta adicionada!","ok");
+  }catch(e){toast("Erro ao salvar: "+e.message,"err")}
+};
+
+$("quitarTudo").onclick=async()=>{
+  const id=$("idEdit").value;if(!id)return;
+  const parcelas=Math.max(1,Number($("parcelas").value)||1);
+  const ok=await appDialog({title:"Quitar conta por completo?",text:"Todas as parcelas restantes serão marcadas como pagas.",okText:"Quitar agora"});
+  if(!ok)return;
+  try{
     await apiJSON(`/rest/v1/finance_accounts?id=eq.${id}&profile_id=eq.${perfilAtual.id}`,{
-      method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({produto,valor,parcelas,paga})
+      method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({paga:parcelas})
     });
-  }else{
-    await apiJSON("/rest/v1/finance_accounts",{
-      method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-      body:JSON.stringify({user_id:user.id,profile_id:perfilAtual.id,produto,valor,parcelas,paga})
-    });
-  }
-  fecharModal();await loadCloud();
+    fecharModal();await loadCloud();
+    toast("🎉 Conta quitada com sucesso!","ok");
+  }catch(e){toast("Erro ao quitar: "+e.message,"err")}
 };
+
 $("excluir").onclick=async()=>{
-  const id=$("idEdit").value;if(!id||!confirm("Excluir esta conta?"))return;
-  await apiJSON(`/rest/v1/finance_accounts?id=eq.${id}&profile_id=eq.${perfilAtual.id}`,{method:"DELETE",headers:{Prefer:"return=minimal"}});
-  fecharModal();await loadCloud();
+  const id=$("idEdit").value;if(!id)return;
+  const ok=await appDialog({title:"Excluir conta",text:"Tem certeza que deseja excluir esta conta? Essa ação não pode ser desfeita.",okText:"Excluir",danger:true});
+  if(!ok)return;
+  try{
+    await apiJSON(`/rest/v1/finance_accounts?id=eq.${id}&profile_id=eq.${perfilAtual.id}`,{method:"DELETE",headers:{Prefer:"return=minimal"}});
+    fecharModal();await loadCloud();
+    toast("Conta excluída.","ok");
+  }catch(e){toast("Erro ao excluir: "+e.message,"err")}
 };
 
-$("savingContinue").onclick=()=>$("savingDialog").classList.add("hidden");
-$("novaFrase").onclick=updateEconomyCard;
-
+/* ===== AVATAR UPLOAD ===== */
 let avatarProfileTarget=null;
 function fileToDataURL(file){
-  return new Promise((resolve,reject)=>{
-    const r=new FileReader();
-    r.onload=()=>resolve(r.result);
-    r.onerror=()=>reject(new Error("Não consegui ler a imagem."));
-    r.readAsDataURL(file);
-  });
+  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("Não consegui ler a imagem."));r.readAsDataURL(file)});
 }
 async function resizeAvatarFile(file){
   if(!file.type.startsWith("image/"))throw new Error("Escolha uma imagem.");
-  if(file.size>12*1024*1024)throw new Error("A imagem é muito grande. Escolha uma de até 12 MB.");
+  if(file.size>12*1024*1024)throw new Error("A imagem é muito grande (máx. 12 MB).");
   const src=await fileToDataURL(file);
   const img=new Image();
-  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("Imagem inválida."));img.src=src;});
-  const size=320, canvas=document.createElement("canvas");
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("Imagem inválida."));img.src=src});
+  const size=320,canvas=document.createElement("canvas");
   canvas.width=size;canvas.height=size;
   const ctx=canvas.getContext("2d");
   const scale=Math.max(size/img.width,size/img.height);
@@ -660,100 +1838,65 @@ $("avatarInput").addEventListener("change",async()=>{
     setSync("☁️ Salvando foto...");
     const data=await resizeAvatarFile(file);
     await apiJSON(`/rest/v1/finance_profiles?id=eq.${avatarProfileTarget.id}`,{
-      method:"PATCH",
-      headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-      body:JSON.stringify({avatar_data:data})
+      method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({avatar_data:data})
     });
     avatarProfileTarget.avatar_data=data;
     if(perfilAtual?.id===avatarProfileTarget.id)perfilAtual.avatar_data=data;
-    renderProfiles();
-    setSync("☁️ Sincronizado");
-  }catch(err){
-    alert("Não consegui salvar a foto: "+err.message);
-    setSync("⚠️ Erro");
-  }finally{
-    $("avatarInput").value="";
-    avatarProfileTarget=null;
-  }
+    renderProfiles();setSync("☁️ Sincronizado");toast("Foto atualizada!","ok");
+  }catch(err){toast("Não consegui salvar a foto: "+err.message,"err")}
+  finally{$("avatarInput").value="";avatarProfileTarget=null}
 });
 
+/* ===== PROFILE GRID ACTIONS ===== */
 $("profileGrid").addEventListener("click",async e=>{
   const actionEl=e.target.closest("[data-action]");
   if(!actionEl)return;
-  const action=actionEl.dataset.action;
-  const id=Number(actionEl.dataset.id||0);
+  const action=actionEl.dataset.action,id=Number(actionEl.dataset.id||0);
 
   if(action==="add"){
-    const nome=(prompt("Nome do novo perfil. Ex.: Mãe, João, Casa")||"").trim();
+    const nome=await appDialog({title:"Novo perfil",text:"Cada perfil tem renda e contas separadas.",promptPlaceholder:"Ex.: Pessoal, Casa, Trabalho",okText:"Criar"});
     if(!nome)return;
-    try{
-      setSync("☁️ Criando perfil...");
-      const p=await criarPerfil(nome);
-      perfis.push(p);
-      renderProfiles();
-    }catch(err){alert("Não consegui criar o perfil: "+err.message)}
+    try{const p=await criarPerfil(nome);perfis.push(p);renderProfiles();toast(`Perfil "${nome}" criado!`,"ok")}
+    catch(err){toast("Erro ao criar perfil: "+err.message,"err")}
     return;
   }
-
-  if(action==="photo"){
-    e.stopPropagation();
-    const p=perfis.find(x=>x.id===id);if(!p)return;
-    avatarProfileTarget=p;
-    $("avatarInput").click();
-    return;
-  }
-
+  if(action==="photo"){e.stopPropagation();const p=perfis.find(x=>x.id===id);if(!p)return;avatarProfileTarget=p;$("avatarInput").click();return}
   if(action==="rename"){
-    e.stopPropagation();
-    const p=perfis.find(x=>x.id===id);if(!p)return;
-    const nome=(prompt("Novo nome do perfil:",p.nome)||"").trim();
+    e.stopPropagation();const p=perfis.find(x=>x.id===id);if(!p)return;
+    const nome=await appDialog({title:"Renomear perfil",promptPlaceholder:"Novo nome",defaultValue:p.nome,okText:"Salvar"});
     if(!nome||nome===p.nome)return;
     try{
-      await apiJSON(`/rest/v1/finance_profiles?id=eq.${p.id}`,{
-        method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({nome})
-      });
-      p.nome=nome;
-      if(perfilAtual?.id===p.id)perfilAtual.nome=nome;
-      renderProfiles();
-    }catch(err){alert("Não consegui renomear: "+err.message)}
+      await apiJSON(`/rest/v1/finance_profiles?id=eq.${p.id}`,{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({nome})});
+      p.nome=nome;if(perfilAtual?.id===p.id)perfilAtual.nome=nome;renderProfiles();toast("Perfil renomeado!","ok");
+    }catch(err){toast("Erro ao renomear: "+err.message,"err")}
     return;
   }
-
   if(action==="delete"){
-    e.stopPropagation();
-    if(perfis.length<=1)return alert("Você precisa manter pelo menos um perfil.");
+    e.stopPropagation();if(perfis.length<=1)return toast("Você precisa manter pelo menos um perfil.","err");
     const p=perfis.find(x=>x.id===id);if(!p)return;
-    if(!confirm(`Excluir o perfil "${p.nome}" e TODAS as contas dele?`))return;
+    const ok=await appDialog({title:`Excluir "${p.nome}"?`,text:"Todas as contas e a renda deste perfil serão apagadas permanentemente.",okText:"Excluir",danger:true});
+    if(!ok)return;
     try{
       await apiJSON(`/rest/v1/finance_profiles?id=eq.${p.id}`,{method:"DELETE",headers:{Prefer:"return=minimal"}});
-      perfis=perfis.filter(x=>x.id!==p.id);
-      if(perfilAtual?.id===p.id)perfilAtual=perfis[0];
-      localStorage.setItem(profileStorageKey(),perfilAtual.id);
-      renderProfiles();
-    }catch(err){alert("Não consegui excluir o perfil: "+err.message)}
+      perfis=perfis.filter(x=>x.id!==p.id);if(perfilAtual?.id===p.id)perfilAtual=perfis[0];
+      localStorage.setItem(profileStorageKey(),perfilAtual.id);renderProfiles();toast("Perfil excluído.","ok");
+    }catch(err){toast("Erro ao excluir: "+err.message,"err")}
     return;
   }
-
-  if(action==="select"&&!manageProfiles){
-    await selectProfile(id);
-  }
+  if(action==="select"&&!manageProfiles)await selectProfile(id);
 });
 
-$("gerenciarPerfis").onclick=()=>{
-  manageProfiles=!manageProfiles;
-  renderProfiles();
-};
-$("trocarPerfil").onclick=()=>showProfileChooser();
-
+/* ===== RENDA MODAL ===== */
 function abrirRendaModal(){
   $("rendaEdit").value=renda>0?renda:"";
   $("rendaPerfilNome").textContent=perfilAtual?.nome||"Perfil";
   $("rendaModalBg").classList.remove("hidden");
-  setTimeout(()=>$("rendaEdit").focus(),0);
+  setTimeout(()=>$("rendaEdit").focus(),50);
 }
 function fecharRendaModal(){$("rendaModalBg").classList.add("hidden")}
+
 $("rendaCard").onclick=abrirRendaModal;
-$("rendaCard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abrirRendaModal()}};
+$("editarRendaMenu").onclick=abrirRendaModal;
 $("fecharRenda").onclick=fecharRendaModal;
 $("rendaModalBg").onclick=e=>{if(e.target===$("rendaModalBg"))fecharRendaModal()};
 $("rendaEdit").addEventListener("keydown",e=>{if(e.key==="Enter")$("salvarRenda").click()});
@@ -761,36 +1904,111 @@ $("salvarRenda").onclick=async()=>{
   try{
     const v=Math.max(0,Number($("rendaEdit").value)||0);
     setSync("☁️ Salvando...");
-    await saveIncomeValue(v);
-    renda=v;
-    updateIncomeDisplay();
-    fecharRendaModal();
-    await loadCloud();
-  }catch(e){alert("Não consegui salvar a renda: "+e.message)}
+    await saveIncomeValue(v);renda=v;updateIncomeDisplay();fecharRendaModal();await loadCloud();
+    toast("Renda mensal atualizada!","ok");
+  }catch(e){toast("Erro ao salvar renda: "+e.message,"err")}
 };
-$("importar").onclick=()=>importarLocal().catch(e=>alert("Não consegui importar: "+e.message));
+
+/* ===== SEASON MODAL ===== */
+function openSeasonModal(){renderSeasonPicker();$("seasonModalBg").classList.remove("hidden")}
+function closeSeasonModal(){$("seasonModalBg").classList.add("hidden")}
+$("seasonMenu").onclick=openSeasonModal;
+$("heroSeasonPill").onclick=openSeasonModal;
+$("fecharSeason").onclick=closeSeasonModal;
+$("okSeason").onclick=closeSeasonModal;
+$("seasonModalBg").onclick=e=>{if(e.target===$("seasonModalBg"))closeSeasonModal()};
+$("seasonGrid").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-season]");
+  if(!btn)return;
+  localStorage.setItem(SEASON_KEY,btn.dataset.season);
+  applySeasonalTheme();
+  renderSeasonPicker();
+  toast(btn.dataset.season==="auto"?"Tema automático ativado!":btn.dataset.season==="off"?"Tema sazonal desativado.":"Tema atualizado!","ok");
+});
+
+/* ===== UI EVENT BINDINGS ===== */
+$("gerenciarPerfis").onclick=()=>{manageProfiles=!manageProfiles;renderProfiles()};
+$("trocarPerfil").onclick=showProfileChooser;
+$("topbarProfileBtn").onclick=showProfileChooser;
+$("novaFrase").onclick=updateEconomyCard;
+$("verTodasContas").onclick=()=>setTab("contas");
+$("navHome").onclick=()=>setTab("home");
+$("navContas").onclick=()=>setTab("contas");
+$("navPerfil").onclick=()=>setTab("perfil");
+$("segAtivas").onclick=()=>setAccountsFilter("ativas");
+$("segQuitadas").onclick=()=>setAccountsFilter("quitadas");
+$("buscaConta").addEventListener("input",render);
+
+$("sortBar").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-sort]");
+  if(!btn)return;
+  sortMode=btn.dataset.sort;
+  document.querySelectorAll("#sortBar .chip").forEach(c=>c.classList.toggle("active",c===btn));
+  render();
+});
+
+$("themeBtnTop").onclick=toggleTheme;
+$("temaMenu").onclick=toggleTheme;
+$("exportSummaryMenu").onclick=exportTextSummary;
+$("exportCsvMenu").onclick=exportCsv;
+
+$("togglePrivacy").onclick=()=>{
+  privacyHidden=!privacyHidden;
+  localStorage.setItem(PRIVACY_KEY,privacyHidden?"1":"0");
+  updatePrivacyUI();
+};
+
+$("toggleSenha").onclick=()=>{
+  const inp=$("senha");
+  const isPw=inp.type==="password";
+  inp.type=isPw?"text":"password";
+  $("toggleSenha").textContent=isPw?"🙈":"👁️";
+};
+
+$("installBannerBtn").onclick=triggerInstall;
+$("loginInstallBtn").onclick=triggerInstall;
+$("instalarAppMenu").onclick=triggerInstall;
+$("fecharIosInstall").onclick=()=>$("iosInstallBg").classList.add("hidden");
+$("okIosInstall").onclick=()=>$("iosInstallBg").classList.add("hidden");
+$("iosInstallBg").onclick=e=>{if(e.target===$("iosInstallBg"))$("iosInstallBg").classList.add("hidden")};
+
+$("importar").onclick=()=>importarLocal().catch(e=>toast("Erro ao importar: "+e.message,"err"));
 $("naoImportar").onclick=()=>$("importBox").classList.add("hidden");
-$("atualizar").onclick=()=>loadCloud().catch(e=>alert(e.message));
-$("copiarLink").onclick=async()=>{
+$("atualizar").onclick=()=>loadCloud().then(()=>toast("Dados atualizados!","ok")).catch(e=>toast(e.message,"err"));
+
+async function copyAppLink(){
   const url=location.origin+location.pathname;
-  try{await navigator.clipboard.writeText(url);alert("Link copiado. Pode enviar para outra pessoa criar o próprio cadastro.")}
-  catch{prompt("Copie este link:",url)}
-};
-$("chooserCopyLink").onclick=async()=>{
-  const url=location.origin+location.pathname;
-  try{await navigator.clipboard.writeText(url);alert("Link copiado. A outra pessoa pode criar o próprio cadastro, separado do seu.")}
-  catch{prompt("Copie este link:",url)}
-};
+  if(navigator.share){
+    try{await navigator.share({title:"Planejamento Financeiro",text:"Organize suas finanças com este app:",url});return;}catch{}
+  }
+  try{await navigator.clipboard.writeText(url);toast("Link copiado!","ok")}
+  catch{toast(url)}
+}
+$("copiarLink").onclick=copyAppLink;
+$("chooserCopyLink").onclick=copyAppLink;
+
 $("entrar").onclick=()=>authAction("login");
 $("criar").onclick=()=>authAction("signup");
 $("senha").addEventListener("keydown",e=>{if(e.key==="Enter")authAction("login")});
+
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  if(!$("modalBg").classList.contains("hidden"))fecharModal();
+  if(!$("rendaModalBg").classList.contains("hidden"))fecharRendaModal();
+  if(!$("seasonModalBg").classList.contains("hidden"))closeSeasonModal();
+  if(!$("iosInstallBg").classList.contains("hidden"))$("iosInstallBg").classList.add("hidden");
+});
+
 async function logoutApp(){
+  const ok=await appDialog({title:"Sair da conta?",text:"Você precisará informar seu e-mail e senha novamente para entrar.",okText:"Sair",danger:true});
+  if(!ok)return;
   try{if(session?.access_token)await fetchTimeout(BASE+"/auth/v1/logout",{method:"POST",headers:{apikey:APIKEY,Authorization:"Bearer "+session.access_token}},8000)}catch{}
   saveSession(null);user=null;contas=[];renda=0;perfis=[];perfilAtual=null;manageProfiles=false;
   $("appView").classList.add("hidden");
   $("profileChooserView").classList.add("hidden");
   $("loginView").classList.remove("hidden");
   setMsg("Você saiu da conta.","info");
+  updateInstallUI();
 }
 $("sair").onclick=logoutApp;
 $("chooserLogout").onclick=logoutApp;
@@ -802,9 +2020,14 @@ async function enterApp(){
   await ensureProfiles();
   showProfileChooser();
 }
-$("dataHoje").textContent="Hoje: "+new Date().toLocaleDateString("pt-BR");
+
+$("dataHoje").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
 window.addEventListener("focus",()=>{if(session&&perfilAtual)loadCloud().catch(()=>{})});
 setInterval(()=>{if(session&&perfilAtual&&!document.hidden)loadCloud().catch(()=>{})},30000);
+
+applySeasonalTheme();
+updatePrivacyUI();
+updateInstallUI();
 
 (async()=>{
   session=loadSession();
@@ -818,120 +2041,6 @@ setInterval(()=>{if(session&&perfilAtual&&!document.hidden)loadCloud().catch(()=
     }
   }
 })();
-
-
-/* ===== Feriados: fundo interativo automático ===== */
-(function initHolidayBackground(){
-  const bg=document.getElementById('holidayBg');
-  if(!bg)return;
-
-  const pad=n=>String(n).padStart(2,'0');
-  const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-  const addDays=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
-
-  // Algoritmo de Meeus/Jones/Butcher para a Páscoa no calendário gregoriano.
-  function easterDate(year){
-    const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,
-      f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,
-      i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
-      month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
-    return new Date(year,month-1,day);
-  }
-
-  function holidayFor(date){
-    const fixed={
-      '01-01':{name:'Ano Novo',icon:'🎆',items:['✨','🎇','🎆','🥂'],theme:['#2563eb35','#f59e0b3d','#ffffff36']},
-      '04-21':{name:'Tiradentes',icon:'🇧🇷',items:['🇧🇷','⭐','✨','💚','💛'],theme:['#16a34a32','#facc1535','#0ea5e92b']},
-      '05-01':{name:'Dia do Trabalho',icon:'⚙️',items:['⚙️','🛠️','✨','🔧'],theme:['#64748b32','#f59e0b31','#ffffff25']},
-      '09-07':{name:'Independência do Brasil',icon:'🇧🇷',items:['🇧🇷','⭐','💚','💛','✨'],theme:['#16a34a40','#facc1545','#2563eb2b']},
-      '10-12':{name:'Nossa Senhora Aparecida',icon:'💙',items:['💙','⭐','✨','🙏'],theme:['#2563eb38','#60a5fa35','#ffffff2f']},
-      '11-02':{name:'Finados',icon:'🕯️',items:['🕯️','✨','🤍'],theme:['#64748b2f','#cbd5e135','#ffffff30']},
-      '11-15':{name:'Proclamação da República',icon:'🇧🇷',items:['🇧🇷','⭐','✨','💚','💛'],theme:['#16a34a32','#facc1535','#2563eb25']},
-      '11-20':{name:'Dia da Consciência Negra',icon:'✊🏿',items:['✊🏿','✨','⭐','🤎'],theme:['#92400e33','#f59e0b2d','#11182725']},
-      '12-25':{name:'Natal',icon:'🎄',items:['🎄','⭐','🎁','✨','❄️'],theme:['#16a34a35','#dc262635','#facc1530']}
-    };
-    const md=`${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
-    if(fixed[md])return fixed[md];
-
-    const easter=easterDate(date.getFullYear());
-    const movable=[
-      {d:addDays(easter,-48),h:{name:'Carnaval',icon:'🎭',items:['🎭','🎉','🎊','✨'],theme:['#a855f73a','#ec489938','#f59e0b35']}},
-      {d:addDays(easter,-47),h:{name:'Carnaval',icon:'🎭',items:['🎭','🎉','🎊','✨'],theme:['#a855f73a','#ec489938','#f59e0b35']}},
-      {d:addDays(easter,-2),h:{name:'Sexta-feira Santa',icon:'🕊️',items:['🕊️','✨','🤍'],theme:['#94a3b832','#e2e8f037','#ffffff36']}},
-      {d:easter,h:{name:'Páscoa',icon:'🐰',items:['🐰','🥚','🌸','✨'],theme:['#ec489933','#a78bfa30','#facc1530']}},
-      {d:addDays(easter,60),h:{name:'Corpus Christi',icon:'✨',items:['✨','🤍','⭐'],theme:['#60a5fa2f','#e2e8f03d','#ffffff36']}}
-    ];
-    const todayKey=key(date);
-    const found=movable.find(x=>key(x.d)===todayKey);
-    return found?found.h:null;
-  }
-
-  const holiday=holidayFor(new Date());
-  if(!holiday)return;
-
-  bg.style.setProperty('--holiday-a',holiday.theme[0]);
-  bg.style.setProperty('--holiday-b',holiday.theme[1]);
-  bg.style.setProperty('--holiday-c',holiday.theme[2]);
-
-  // Formas luminosas de fundo.
-  for(let i=0;i<5;i++){
-    const orb=document.createElement('span');
-    orb.className='holiday-orb';
-    const size=120+Math.random()*260;
-    orb.style.width=orb.style.height=size+'px';
-    orb.style.left=(Math.random()*90-5)+'%';
-    orb.style.top=(Math.random()*90-5)+'%';
-    orb.style.background=i%2?holiday.theme[0]:holiday.theme[1];
-    orb.style.animationDelay=(-Math.random()*6)+'s';
-    bg.appendChild(orb);
-  }
-
-  // Ícones flutuantes do feriado.
-  const count=window.innerWidth<600?16:26;
-  for(let i=0;i<count;i++){
-    const el=document.createElement('span');
-    el.className='holiday-item';
-    el.textContent=holiday.items[i%holiday.items.length];
-    el.style.setProperty('--x',(Math.random()*100)+'%');
-    el.style.setProperty('--size',(18+Math.random()*28)+'px');
-    el.style.setProperty('--opacity',(0.16+Math.random()*0.30).toFixed(2));
-    el.style.setProperty('--dur',(11+Math.random()*14)+'s');
-    el.style.setProperty('--delay',(-Math.random()*18)+'s');
-    el.style.setProperty('--drift',(-90+Math.random()*180)+'px');
-    bg.appendChild(el);
-  }
-
-  const title=document.createElement('div');
-  title.className='holiday-title';
-  title.textContent=`${holiday.icon} Hoje: ${holiday.name}`;
-  bg.appendChild(title);
-  bg.classList.add('active');
-
-  // Parallax leve conforme o mouse/caneta se move.
-  document.addEventListener('pointermove',e=>{
-    const nx=(e.clientX/window.innerWidth-.5)*12;
-    const ny=(e.clientY/window.innerHeight-.5)*12;
-    bg.style.setProperty('--hx',nx+'px');
-    bg.style.setProperty('--hy',ny+'px');
-  },{passive:true});
-
-  // Ao tocar/clicar em uma área livre, solta pequenas partículas temáticas.
-  document.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,input,select,option'))return;
-    for(let i=0;i<5;i++){
-      const s=document.createElement('span');
-      s.className='holiday-spark';
-      s.textContent=holiday.items[(i+Math.floor(Math.random()*holiday.items.length))%holiday.items.length];
-      s.style.setProperty('--sx',e.clientX+'px');
-      s.style.setProperty('--sy',e.clientY+'px');
-      s.style.setProperty('--dx',(-55+Math.random()*110)+'px');
-      s.style.setProperty('--dy',(-30-Math.random()*90)+'px');
-      document.body.appendChild(s);
-      setTimeout(()=>s.remove(),1000);
-    }
-  });
-})();
-
 </script>
 </body>
 </html>
